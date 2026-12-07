@@ -1,2 +1,54 @@
-# Retail-Category-Playbook
-Open-source playbook for category management, marketing, purchasing and inventory: concept summaries, Excel formulas, Claude-ready prompts and open-data cases.
+# Retail Category Playbook | دليل إدارة الفئات في الريتيل
+
+A practical, open-source playbook for **category management** in retail: concepts explained simply, Excel formulas ready to use, AI prompts, case studies on open datasets, and templates. Built for people working in category management, marketing, buying/purchasing, and inventory.
+
+دليل عملي مفتوح المصدر لإدارة الفئات (Category Management) في الريتيل: شرح مبسط للمفاهيم، معادلات Excel جاهزة، Prompts للذكاء الاصطناعي، دراسات تطبيقية على بيانات مفتوحة، وقوالب. موجّه للشغالين في إدارة الفئات، التسويق، المشتريات، والمخزون.
+
+---
+
+## Why this repo? | ليه المستودع ده؟
+
+**EN:** Most category management content is either too academic or locked in paid courses. This repo turns theory into tools you can apply the same day: a formula, a prompt, a template, a worked example on real open data.
+
+**AR:** أغلب المحتوى عن إدارة الفئات إما أكاديمي زيادة أو محجوز في كورسات مدفوعة. المستودع ده بيحوّل النظري لأدوات تقدر تطبقها في نفس اليوم: معادلة، برومبت، قالب، ومثال محلول على بيانات حقيقية مفتوحة.
+
+---
+
+## Structure | الهيكل
+
+| Folder | What's inside | المحتوى |
+|---|---|---|
+| `01-concepts/` | Category management concepts explained simply, with presentation-ready outlines | شرح مبسط للمفاهيم بعروض قابلة للتقديم |
+| `02-excel-formulas/` | Ready-to-use Excel formulas for category analysis | معادلات Excel جاهزة لتحليل الفئة |
+| `03-ai-prompts/` | Prompts and AI skills: upload your file and get a structured analysis | Prompts جاهزة: ارفع ملفك وخد تحليل منظم |
+| `04-case-studies/` | Applied case studies on open retail datasets | دراسات تطبيقية على بيانات ريتيل مفتوحة |
+| `05-templates/` | Templates: category plan, scorecard, supplier review, promo plan | قوالب: خطة فئة، سكوركارد، عرض للمورد، خطة عروض |
+| `06-cross-functional/` | Where categories meet marketing, buying and inventory | تقاطع الفئات مع التسويق والمشتريات والمخزون |
+
+---
+
+## How to use it | إزاي تستخدمه
+
+**EN:** Each folder stands alone. Start from what you need today: a formula, a prompt, a template. Everything is free to use and adapt with attribution (MIT license).
+
+**AR:** كل مجلد مستقل بذاته. ابدأ من اللي محتاجه النهارده: معادلة، برومبت، قالب. كل المحتوى متاح للاستخدام والتعديل مع ذكر المصدر (رخصة MIT).
+
+---
+
+## Principles | مبادئ المحتوى
+
+- **Own words only / بفهمنا الخاص:** All explanations are original summaries. No copied course or book content. كل الشروحات ملخصات أصلية، بدون نسخ من كورسات أو كتب.
+- **Open data only / بيانات مفتوحة فقط:** All examples use public datasets. No employer or confidential data. كل الأمثلة على بيانات عامة، بدون أي بيانات شركات.
+- **Practical over theoretical / عملي مش نظري:** Every concept comes with a tool or an application. كل مفهوم معاه أداة أو تطبيق.
+
+## Roadmap | خطة النمو
+
+New content added weekly. Planned: GMROI deep-dive, planogram basics, price elasticity workbook, promo effectiveness case study on the Dunnhumby dataset.
+
+محتوى جديد كل أسبوع. الجاي: تعمّق في GMROI، أساسيات البلانوجرام، ملف مرونة السعر، ودراسة فعالية العروض على بيانات Dunnhumby.
+
+## License | الرخصة
+
+MIT. Use it, adapt it, build on it. Attribution appreciated.
+
+رخصة MIT: استخدم وعدّل وابني عليه، مع تقدير لذكر المصدر.
