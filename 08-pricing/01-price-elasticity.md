@@ -76,7 +76,7 @@ It is almost always negative: price up, units down. We judge size by the absolut
 
 This is the % increase in units you need just to keep gross profit the same.
 
-**Regular vs promo, in published research.** Two well-known meta-analyses give average price elasticities of about **-1.76** (Tellis, 1988) and **-2.62** (Bijmolt, van Heerde & Pieters, 2005). Use them for orientation only. Always estimate on your own data.
+**Average elasticity in published research.** Two well-known meta-analyses report overall average price elasticities across all the studies they reviewed: about **-1.76** (Tellis, 1988; 367 elasticities) and **-2.62** (Bijmolt, van Heerde & Pieters, 2005; 1,851 elasticities from 81 studies). These are study-wide averages, not a regular-price figure and a promo figure. Use them for orientation only. Always estimate on your own data.
 
 ### Indicative ranges by retail type (synthetic, for orientation)
 
@@ -208,7 +208,7 @@ A promo report shows the promoted SKU only. The category tells the truth.
 
 **Step 4: net incremental units** = 800 - 400 - 150 = **250 units**.
 
-So the "+80%" in the report is really **250 extra units over 3 weeks** for the category (about +8% on the 3,000-unit baseline). Judge the promo on 250, then check if those 250 units paid for the discount on all 1,800.
+So the "+80%" in the report is really **250 incremental category units over 3 weeks**. We do not have the full category baseline here (only Brand A's 3,000 units over 3 weeks), so do not turn 250 into a category % uplift. Judge the promo on 250, then check if those 250 units paid for the discount on all 1,800.
 
 ---
 
@@ -443,7 +443,7 @@ recommendations. State every assumption. Do not invent data.
 
 ## Sources (links only)
 
-- Tellis (1988): https://doi.org/10.1177/002224378802500402
+- Tellis (1988), "The Price Elasticity of Selective Demand: A Meta-Analysis of Econometric Models of Sales", JMR 25(4): https://journals.sagepub.com/doi/10.1177/002224378802500401
 - Bijmolt, van Heerde & Pieters (2005): https://doi.org/10.1509/jmkr.42.2.141.62296
 - Dunnhumby Complete Journey user guide (in download pack): https://www.dunnhumby.com/source-files/
 - Background on cross elasticity: https://en.wikipedia.org/wiki/Cross_elasticity_of_demand
