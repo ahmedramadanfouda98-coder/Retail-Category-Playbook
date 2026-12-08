@@ -54,11 +54,11 @@ Break-even loss = `0.076 / (0.272 + 0.076) = 21.8%`. Expected loss 9.1%. **+304 
 
 ## 3. Worked example 2 (synthetic): price cut on a KVI, with basket effect
 
-Rice 5 kg (from [`01-price-elasticity.md`](01-price-elasticity.md)): the cut loses 2,218 SAR GP per week.
+Basmati rice 5 kg (hypothetical, from [`01-price-elasticity.md`](01-price-elasticity.md)): price 40 → 36 SAR, cost 32, units 1,000 → 1,250. The promo loses **3,000 SAR GP** in the promo week on the SKU (8,000 → 5,000), and **4,560 SAR** over 3 weeks for the rice category once pull-forward and cannibalization are counted.
 
-Does traffic pay it back? From loyalty data (synthetic): average basket margin excluding rice = 18 SAR. Each **new** trip the cut attracts brings 18 SAR margin.
+Does traffic pay it back? From loyalty data (synthetic): average basket margin excluding rice = 18 SAR. Each **new** trip the promo attracts brings 18 SAR margin.
 
-Break-even incremental trips = `2,218 / 18 = 123 trips/week` per store cluster. If the cluster has 25,000 trips/week, the cut must add **+0.5% trips**. Check with a test vs control store group for 6-8 weeks (method in `../09-promotions/03-baseline-and-uplift.md`).
+Break-even incremental trips = `3,000 / 18 = 167 trips` in the promo week per store cluster (`4,560 / 18 = 253` trips to cover the 3-week category loss). If the cluster has 25,000 trips/week, the promo must add **+0.7% trips** that week. Check with a test vs control store group for 6-8 weeks (method in `../09-promotions/03-baseline-and-uplift.md`).
 
 ## 4. Margin vs volume in other retail types
 
