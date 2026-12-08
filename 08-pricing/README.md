@@ -6,7 +6,7 @@
 
 | # | File | What you will be able to do |
 |---|---|---|
-| 1 | [`01-price-elasticity.md`](01-price-elasticity.md) | Estimate own- and cross-price elasticity from weekly sales, in Excel, SQL and Python |
+| 1 | [`01-price-elasticity.md`](01-price-elasticity.md) | Understand elasticity, check any promo with break-even before you sign, judge it on category profit (funding, complements, cannibalization, stockpiling), and estimate own- and cross-price elasticity in Excel, SQL and Python |
 | 2 | [`02-price-ladders-and-architecture.md`](02-price-ladders-and-architecture.md) | Build good/better/best ladders, size-price curves and price-per-unit checks |
 | 3 | [`03-price-perception-and-kvis.md`](03-price-perception-and-kvis.md) | Pick Key Value Items, set a price-image strategy, use charm and anchor pricing safely |
 | 4 | [`04-margin-vs-volume.md`](04-margin-vs-volume.md) | Calculate break-even volume for any price move and decide margin vs volume |
@@ -20,7 +20,8 @@
 |---|---|---|
 | Arc elasticity (midpoint) | `((Q2-Q1)/((Q1+Q2)/2)) / ((P2-P1)/((P1+P2)/2))` | `=((C3-C2)/AVERAGE(C2:C3))/((B3-B2)/AVERAGE(B2:B3))` |
 | Log-log elasticity | slope of `ln(Q)` on `ln(P)` | `=SLOPE(LN(C2:C53),LN(B2:B53))` |
-| Break-even uplift for a price cut | `d / (m - d)` | `=D/(M-D)` |
+| Break-even uplift for a price cut (SAR per unit) | `discount / (old margin - discount)` | `=I2/(H2-I2)` (promo-check template in `01`, section 8) |
+| Break-even uplift for a price cut (%) | `d / (m - d)` | `=D/(M-D)` |
 | Break-even volume loss for a price rise | `i / (m + i)` | `=I/(M+I)` |
 | Price index | `Our price / Competitor price x 100` | `=B2/C2*100` |
 | Weighted price index | `SUM(our price x units) / SUM(comp price x units) x 100` | `=SUMPRODUCT(B2:B51,D2:D51)/SUMPRODUCT(C2:C51,D2:D51)*100` |
@@ -28,7 +29,7 @@
 | Margin % (on sales) | `(Price ex VAT - Cost) / Price ex VAT` | `=(B2/1.15-C2)/(B2/1.15)` |
 | Markup % (on cost) | `(Price ex VAT - Cost) / Cost` | `=(B2/1.15-C2)/C2` |
 
-Where `m` = margin % (as decimal), `d` = price cut as % of the old price, `i` = price increase as % of the old price.
+Where `m` = margin % (as decimal), `d` = price cut as % of the old price, `i` = price increase as % of the old price. Both break-even forms give the same answer: rice at 40 SAR, cost 32, discount 4 SAR → `4 / (8 - 4) = 100%` = `10% / (20% - 10%)`. With supplier funding, use only your part of the discount.
 
 > **VAT note (KSA):** Saudi shelf prices include 15% VAT. Always strip VAT before margin math: `Net price = Shelf price / 1.15`. In UAE VAT is 5% (`/1.05`), Bahrain 10%, Oman 5%, Qatar and Kuwait none at time of writing. Check the current rate before you use it.
 
@@ -44,7 +45,7 @@ Category role (01-concepts) ──► Price strategy per role
 
 ## Sources (links only)
 
-- Tellis (1988), meta-analysis of price elasticity: https://doi.org/10.1177/002224378802500402
+- Tellis (1988), meta-analysis of price elasticity: https://journals.sagepub.com/doi/10.1177/002224378802500401
 - Bijmolt, van Heerde & Pieters (2005), new price elasticity meta-analysis: https://doi.org/10.1509/jmkr.42.2.141.62296
 - ZATCA VAT (KSA): https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/default.aspx
 - Dunnhumby The Complete Journey: https://www.dunnhumby.com/source-files/
