@@ -16,3 +16,16 @@
 - **AR:** عرّف الموديل بأسماء أعمدتك الأول. مدخلات أوضح = مخرجات أحسن.
 - **EN:** Ask for the "so what" explicitly, or you get description instead of analysis.
 - **AR:** اطلب الاستنتاج العملي صراحة، وإلا هتاخد وصف مش تحليل.
+
+## All Claude skills in this repo | كل مهارات Claude في المستودع
+
+Each skill is a `SKILL.md` with inputs, steps, output format, rules and a paste-ready prompt. Install as a Claude skill or paste the prompt with your file. Test on the synthetic or open datasets first.
+
+| Skill | Folder |
+|---|---|
+| KPI scorecard, ABC and slow movers, new product review, basket analysis, RFM, forecasting, promo effectiveness, price elasticity, assortment gaps, store clustering, category review pack | [`07-data-analysis-and-kpis/skills/`](../07-data-analysis-and-kpis/skills/) |
+| Inventory health check | [`10-inventory/skills/`](../10-inventory/skills/) |
+| Negotiation prep, supplier scorecard, cost increase review | [`11-purchasing/skills/`](../11-purchasing/skills/) |
+| Loyalty insights, retail media measurement, JBP builder | [`12-marketing-and-trade-marketing/skills/`](../12-marketing-and-trade-marketing/skills/) |
+
+Most topic files in folders 01 and 07-13 also end with a ready "Claude prompt" for that analysis.
