@@ -29,6 +29,7 @@ A practical, open-source playbook for **category management** in retail: concept
 | [`09-promotions/`](09-promotions/) | Promo calendar, mechanics, baseline and uplift, cannibalization and halo, promo ROI | تقويم العروض، الآليات، خط الأساس، التهام المبيعات، العائد على العرض |
 | [`10-inventory/`](10-inventory/) | ABC/XYZ, safety stock and reorder point, service level and newsvendor, stockouts and phantom stock, shrink/waste/expiry, forecasting for replenishment, inventory toolkit and Claude skill | تصنيف ABC/XYZ، مخزون الأمان ونقطة الطلب، مستوى الخدمة، النفاد، الفاقد والصلاحية، التنبؤ للتوريد |
 | [`11-purchasing/`](11-purchasing/) | Negotiation preparation, trade terms and net-net cost, payment terms, question bank, supplier scorecard, cost price analysis and landed cost, purchasing toolkit and Claude skills | التحضير للتفاوض، الشروط التجارية والتكلفة الصافية، شروط الدفع، بنك الأسئلة، تقييم الموردين، تحليل التكلفة |
+| [`12-marketing-and-trade-marketing/`](12-marketing-and-trade-marketing/) | Shopper marketing, loyalty data and sales decomposition, customer segmentation, retail media and incrementality (iROAS), joint business plans, toolkit and Claude skills | تسويق المتسوق، بيانات الولاء، تقسيم العملاء، الإعلام التجاري وقياس الأثر الإضافي، خطط الأعمال المشتركة |
 
 ---
 
