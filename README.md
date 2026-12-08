@@ -27,7 +27,7 @@ A practical, open-source playbook for **category management** in retail: concept
 | [`07-data-analysis-and-kpis/`](07-data-analysis-and-kpis/) | SKU and category tracking (dashboards, ABC by sales and GP, slow/dead stock, new products), KPI library and KPI tree, labs on open data (basket, RFM, forecasting, promo, elasticity, assortment gaps, store clustering) in Excel/SQL/Python, review workflow, 11 Claude skills, synthetic data generator, Excel scorecard | متابعة المنتجات والفئات، مكتبة المؤشرات، تحليلات عملية بـ Excel وSQL وPython، روتين المراجعة، ومهارات Claude |
 | [`08-pricing/`](08-pricing/) | Elasticity, price ladders, KVIs and price image, margin vs volume, competitor monitoring, private label | المرونة، سلالم الأسعار، المنتجات الحساسة، الهامش مقابل الحجم، مراقبة المنافسين، العلامة الخاصة |
 | [`09-promotions/`](09-promotions/) | Promo calendar, mechanics, baseline and uplift, cannibalization and halo, promo ROI | تقويم العروض، الآليات، خط الأساس، التهام المبيعات، العائد على العرض |
-
+| [`10-inventory/`](10-inventory/) | ABC/XYZ, safety stock and reorder point, service level and newsvendor, stockouts and phantom stock, shrink/waste/expiry, forecasting for replenishment, inventory toolkit and Claude skill | تصنيف ABC/XYZ، مخزون الأمان ونقطة الطلب، مستوى الخدمة، النفاد، الفاقد والصلاحية، التنبؤ للتوريد |
 ---
 
 ## How to use it | إزاي تستخدمه
