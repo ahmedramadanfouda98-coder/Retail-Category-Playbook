@@ -43,7 +43,7 @@ Per SKU: `=(D2-E2)/D2`
 ```
 
 **EN:** How many margin dollars each inventory dollar earns per year. Below 1 means the stock loses money. Use it to compare categories that look equal on sales.
-**AR:** كام جنيه ربح بيحققه كل جنيه مستثمر في المخزون سنوياً. أقل من 1 يعني المخزون بيخسر. استخدمه للمقارنة بين فئات متقاربة في المبيعات.
+**AR:** كام ريال ربح بيحققه كل ريال مستثمر في المخزون سنوياً. أقل من 1 يعني المخزون بيخسر. استخدمه للمقارنة بين فئات متقاربة في المبيعات.
 
 ## 5. ABC analysis | تحليل ABC
 

@@ -1,5 +1,7 @@
 # SKU Roles | أدوار الـ SKU في الفئة
 
+> **Note:** In the standard category management model these four roles describe **categories** (see [`category-definition-and-roles.md`](category-definition-and-roles.md)). Applying them to SKUs, as below, is a useful shortcut for pricing and promo discussions. For SKU-level planning, also use the seven category strategies (traffic building, profit generating, etc.) in that file.
+
 ## The idea | الفكرة
 
 **EN:** Not every product in a category plays the same role. Assigning a role to each SKU or sub-category tells you how to price it, how much space it deserves, and how hard to promote it. The classic four roles:

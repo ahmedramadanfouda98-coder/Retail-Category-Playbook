@@ -18,3 +18,13 @@
 - How to run a promo review with marketing | إزاي تعمل مراجعة عروض مع التسويق
 - Delisting without burning the supplier | حذف منتجات من غير ما تحرق العلاقة مع المورد
 - Reading weeks-of-cover like a category manager | قراءة تغطية المخزون بعين مدير الفئة
+
+## Deep dives | للتعمق
+
+| With | Go to |
+|---|---|
+| Marketing (shopper marketing, loyalty, segmentation, retail media, JBP) | [`12-marketing-and-trade-marketing/`](../12-marketing-and-trade-marketing/) |
+| Buying / purchasing (negotiation, terms, payment terms, supplier scorecard, cost price) | [`11-purchasing/`](../11-purchasing/) |
+| Inventory (ABC/XYZ, safety stock, service level, OOS, shrink and expiry, forecasting) | [`10-inventory/`](../10-inventory/) |
+| Shared KPIs and the KPI tree | [`07-data-analysis-and-kpis/kpi-tree.md`](../07-data-analysis-and-kpis/kpi-tree.md) |
+| Seasonal planning across teams | [`13-seasonality-gcc/01-gcc-retail-calendar.md`](../13-seasonality-gcc/01-gcc-retail-calendar.md) |
