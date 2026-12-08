@@ -10,7 +10,7 @@
 
 ## 1. Big picture
 
-> 🇪🇬 كل category manager بيسأل: "لو غيّرت السعر، الناس هتشتري أكتر ولا أقل، وبكام؟" والـ elasticity هي الرقم اللي بيجاوب.
+> كل category manager بيسأل: "لو غيّرت السعر، الناس هتشتري أكتر ولا أقل، وبكام؟" والـ elasticity هي الرقم اللي بيجاوب.
 
 Every price decision you make (a shelf price change, a promo, matching a competitor) is a bet on how shoppers will react.
 Price elasticity is the number that tells you the size of that reaction: how much units move when price moves 1%.
@@ -21,7 +21,7 @@ So elasticity is not a statistics exercise. It is the first check before any pri
 
 ## 2. Intuition first: four ideas
 
-> 🇪🇬 قبل أي معادلة: فيه منتجات الناس بتشتريها مهما كان سعرها، وفيه منتجات الناس بتعدّ فيها الريال.
+> قبل أي معادلة: فيه منتجات الناس بتشتريها مهما كان سعرها، وفيه منتجات الناس بتعدّ فيها الريال.
 
 ### Idea 1: some products don't care about price, some care a lot
 
@@ -46,7 +46,7 @@ A discount cuts the margin on **every** unit, not just the extra ones. So units 
 
 ## 3. The formulas
 
-> 🇪🇬 دلوقتي نحوّل الأفكار لأرقام: نسبة تغير الكمية على نسبة تغير السعر.
+> دلوقتي نحوّل الأفكار لأرقام: نسبة تغير الكمية على نسبة تغير السعر.
 
 **Own-price elasticity (E)** = % change in quantity ÷ % change in price.
 
@@ -94,7 +94,7 @@ This is the % increase in units you need just to keep gross profit the same.
 
 ## 4. Worked examples
 
-> 🇪🇬 نفس الأفكار بالأرقام، من pharmacy لـ TV لـ أرز لـ charger، خطوة خطوة.
+> نفس الأفكار بالأرقام، من pharmacy لـ TV لـ أرز لـ charger، خطوة خطوة.
 
 All prices in SAR. Simple % change unless stated.
 
@@ -188,7 +188,7 @@ The cut needed **+69% units** to hold profit; it delivered +25%.
 
 ## 5. Worked example: NET incremental units
 
-> 🇪🇬 الزيادة الحقيقية = زيادة العرض، ناقص اللي الناس اشترته بدري، ناقص اللي اتسحب من براند تاني عندك.
+> الزيادة الحقيقية = زيادة العرض، ناقص اللي الناس اشترته بدري، ناقص اللي اتسحب من براند تاني عندك.
 
 A promo report shows the promoted SKU only. The category tells the truth.
 
@@ -214,7 +214,7 @@ So the "+80%" in the report is really **250 incremental category units over 3 we
 
 ## 6. Monday in the store
 
-> 🇪🇬 خمس حاجات تعملها الأسبوع ده بالـ elasticity، مش بس تقرا عنها.
+> خمس حاجات تعملها الأسبوع ده بالـ elasticity، مش بس تقرا عنها.
 
 > 🗓️ **This week, using elasticity:**
 >
@@ -228,7 +228,7 @@ So the "+80%" in the report is really **250 incremental category units over 3 we
 
 ## 7. Common mistakes
 
-> 🇪🇬 تلات غلطات بتتكرر كتير، وكل واحدة بتكلّف فلوس.
+> تلات غلطات بتتكرر كتير، وكل واحدة بتكلّف فلوس.
 
 1. **Mixing up elastic and inelastic.** |E| > 1 = elastic (price cuts can grow revenue). |E| < 1 = inelastic (price cuts lose revenue; small increases can help). -0.6 is inelastic, not "a little elastic".
 2. **Ignoring stockpiling and cannibalization.** The SKU report shows +800; the category gained 250. Always check the 2 weeks after and the substitute SKUs.
@@ -240,7 +240,7 @@ More pitfalls that appear when you estimate from data are in the table in sectio
 
 ## 8. Memory cues
 
-> 🇪🇬 تلات سطور تفتكر بيهم الفكرة كلها.
+> تلات سطور تفتكر بيهم الفكرة كلها.
 
 - **"Below 1, they don't care. Above 1, they count every riyal."**
 - **"Positive = substitute, negative = companion."**
@@ -250,7 +250,7 @@ More pitfalls that appear when you estimate from data are in the table in sectio
 
 ## 9. Estimating elasticity from history (the right way)
 
-> 🇪🇬 إزاي تحسب الـ E من داتا محلك: 52 أسبوع على الأقل، وتفصل العروض والمواسم.
+> إزاي تحسب الـ E من داتا محلك: 52 أسبوع على الأقل، وتفصل العروض والمواسم.
 
 ### Data you need
 
@@ -366,7 +366,7 @@ Add `ln(competitor_or_substitute_price)` as a control. Its coefficient is the cr
 
 ## 10. Open-data case study: elasticity on Dunnhumby
 
-> 🇪🇬 تمرين على داتا مفتوحة: تحسب الـ E لـ 20 منتج وتقرر مين ترفع سعره ومين تعمله عروض.
+> تمرين على داتا مفتوحة: تحسب الـ E لـ 20 منتج وتقرر مين ترفع سعره ومين تعمله عروض.
 
 1. Load `transaction_data.csv`, `product.csv`, `causal_data.csv`.
 2. Pick one `COMMODITY_DESC` with many price changes, e.g. `SOFT DRINKS` or `FROZEN PIZZA`.
@@ -382,7 +382,7 @@ Add `ln(competitor_or_substitute_price)` as a control. Its coefficient is the cr
 
 ## 11. Claude-ready prompt
 
-> 🇪🇬 prompt جاهز تديه لـ Claude مع الداتا الأسبوعية، ويطلعلك الـ E والقرار لكل SKU.
+> prompt جاهز تديه لـ Claude مع الداتا الأسبوعية، ويطلعلك الـ E والقرار لكل SKU.
 
 ```
 Role: senior retail pricing analyst.
@@ -409,7 +409,7 @@ recommendations. State every assumption. Do not invent data.
 
 ## 12. Mini quiz
 
-> 🇪🇬 خمس أسئلة من السهل للصعب. جاوب الأول وبعدين بُص على الإجابات تحت.
+> خمس أسئلة من السهل للصعب. جاوب الأول وبعدين بُص على الإجابات تحت.
 
 1. A product has E = -2.2. Elastic or inelastic? If you cut the price 5%, roughly how much do units change, and does revenue go up or down?
 2. In a supermarket, ground coffee drops 10% in price and coffee creamer units rise 4%. What is the cross-price elasticity? Substitutes or complements?
