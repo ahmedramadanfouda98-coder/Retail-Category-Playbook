@@ -20,7 +20,7 @@
 |---|---|---|
 | Arc elasticity (midpoint) | `((Q2-Q1)/((Q1+Q2)/2)) / ((P2-P1)/((P1+P2)/2))` | `=((C3-C2)/AVERAGE(C2:C3))/((B3-B2)/AVERAGE(B2:B3))` |
 | Log-log elasticity | slope of `ln(Q)` on `ln(P)` | `=SLOPE(LN(C2:C53),LN(B2:B53))` |
-| Break-even uplift for a price cut (SAR per unit) | `discount / (old margin - discount)` | `=I2/(H2-I2)` (promo-check template in `01`, section 8) |
+| Break-even uplift for a price cut (SAR per unit) | `discount / (old margin - discount)` | `=I2/(H2-I2)` (promo-check Excel template 1 in `01`) |
 | Break-even uplift for a price cut (%) | `d / (m - d)` | `=D/(M-D)` |
 | Break-even volume loss for a price rise | `i / (m + i)` | `=I/(M+I)` |
 | Price index | `Our price / Competitor price x 100` | `=B2/C2*100` |
