@@ -13,6 +13,7 @@
 | 5 | [`05-competitor-price-monitoring.md`](05-competitor-price-monitoring.md) | Design a price-check basket, compute price index, set response rules |
 | 6 | [`06-private-label-pricing-and-strategy.md`](06-private-label-pricing-and-strategy.md) | Position private label tiers, set the gap to national brands, model PL margin mix |
 | Q | [`practice-questions.md`](practice-questions.md) | 20 practice questions with answers |
+| C | [`calculator/index.html`](calculator/index.html) | Promo calculator in Arabic (single HTML file, works offline): margin, gross profit before/after, E, break-even and a verdict |
 
 ## Pricing cheat sheet | ملخص المعادلات
 
