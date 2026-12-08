@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing leaves this page: no network requests of any kind are allowed. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>حاسبة مرونة السعر (Price Elasticity Calculator)</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1d2330;
+    --muted: #5b6475;
+    --line: #e3e6eb;
+    --blue: #2f6fdb;
+    --blue-bg: #eaf1fd;
+    --green: #1f8a4c;
+    --green-bg: #e6f5ec;
+    --red: #c63b32;
+    --red-bg: #fcebea;
+    --amber: #a86400;
+    --amber-bg: #fff4e0;
+    --gray-bar: #8a94a6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.35rem; margin: 4px 0 4px; }
+  h2 { font-size: 1.05rem; margin: 22px 0 10px; }
+  p { margin: 0 0 8px; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  .num, .en {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Inputs */
+  form {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: grid;
+    gap: 12px;
+  }
+  label { display: block; font-weight: 600; font-size: 0.95rem; }
+  label small { display: block; font-weight: 400; color: var(--muted); }
+  .field { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 10px 12px;
+    border: 1px solid #c9ced8;
+    border-radius: 8px;
+    direction: ltr;
+    text-align: left;
+    background: #fffdf2;
+  }
+  input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  input[aria-invalid="true"] { border-color: var(--red); background: var(--red-bg); }
+  .unit { color: var(--muted); min-width: 3.2em; }
+  .buttons { display: flex; gap: 8px; }
+  button {
+    font: inherit;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid #c9ced8;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  /* Messages */
+  #errors {
+    display: none;
+    background: var(--red-bg);
+    color: var(--red);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 12px;
+  }
+  #errors ul { margin: 0; padding-inline-start: 18px; }
+
+  /* Verdict */
+  .verdict {
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 16px;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .verdict p { font-weight: 400; font-size: 0.95rem; margin: 6px 0 0; }
+  .verdict.good { background: var(--green-bg); color: var(--green); border: 1px solid #b7e0c6; }
+  .verdict.bad { background: var(--red-bg); color: var(--red); border: 1px solid #f2c3bf; }
+  .verdict.even { background: var(--amber-bg); color: var(--amber); border: 1px solid #f1d6a6; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .card .label { font-size: 0.85rem; color: var(--muted); }
+  .card .value { font-size: 1.3rem; font-weight: 700; margin-top: 2px; }
+  .card .hint { font-size: 0.8rem; color: var(--muted); }
+  .card.before { border-top-color: var(--blue); background: var(--blue-bg); }
+  .card.good { border-top-color: var(--green); background: var(--green-bg); }
+  .card.bad { border-top-color: var(--red); background: var(--red-bg); }
+  .card.even { border-top-color: var(--amber); background: var(--amber-bg); }
+  .card.wide { grid-column: 1 / -1; }
+
+  /* Chart */
+  .chart {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart h3 { font-size: 0.95rem; margin: 0 0 8px; }
+  .chart + .chart { margin-top: 10px; }
+  .bar-row { display: grid; grid-template-columns: 4.5em 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+  .bar-track { position: relative; height: 30px; background: #f0f2f5; border-radius: 6px; overflow: hidden; }
+  .bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    border-radius: 6px;
+    transition: width 0.25s ease;
+  }
+  .bar.before { background: var(--gray-bar); }
+  .bar.good { background: var(--green); }
+  .bar.bad { background: var(--red); }
+  .bar-value {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .legend { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  details { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  summary { cursor: pointer; font-weight: 600; }
+  pre {
+    direction: ltr;
+    text-align: left;
+    background: #f3f4f6;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  footer { margin: 22px 0 8px; font-size: 0.85rem; color: var(--muted); }
+
+  @media (min-width: 560px) {
+    form { grid-template-columns: 1fr 1fr; }
+    form .full { grid-column: 1 / -1; }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>حاسبة مرونة السعر <span class="en">(Price Elasticity Calculator)</span></h1>
+  <p class="note">كل الأسعار من غير ضريبة القيمة المضافة <span class="en">(prices ex VAT)</span>.</p>
+  <p class="note">كل الحسابات بتحصل على جهازك. مفيش أي بيانات بتتبعت لأي مكان.</p>
+
+  <h2>١) المدخلات <span class="en">(Inputs)</span></h2>
+  <form id="calc" novalidate autocomplete="off">
+    <div>
+      <label for="price">سعر البيع الحالي <span class="en">(Price)</span>
+        <small>سعر القطعة قبل أي خصم</small></label>
+      <div class="field"><input id="price" type="number" inputmode="decimal" step="any" min="0" value="40"><span class="unit">ريال</span></div>
+    </div>
+    <div>
+      <label for="cost">التكلفة <span class="en">(Cost)</span>
+        <small>تكلفة القطعة على المحل</small></label>
+      <div class="field"><input id="cost" type="number" inputmode="decimal" step="any" min="0" value="32"><span class="unit">ريال</span></div>
+    </div>
+    <div>
+      <label for="discount">نسبة الخصم <span class="en">(Discount %)</span>
+        <small>اكتب 10 يعني خصم 10% من السعر</small></label>
+      <div class="field"><input id="discount" type="number" inputmode="decimal" step="any" min="0" max="100" value="10"><span class="unit">%</span></div>
+    </div>
+    <div>
+      <label for="lift">الزيادة المتوقعة في المبيعات <span class="en">(Expected unit lift %)</span>
+        <small>اكتب 25 يعني المبيعات تزيد 25%</small></label>
+      <div class="field"><input id="lift" type="number" inputmode="decimal" step="any" min="-100" value="25"><span class="unit">%</span></div>
+    </div>
+    <div class="full">
+      <label for="units">المبيعات الحالية <span class="en">(Current units)</span>
+        <small>عدد القطع المباعة في الفترة (مثلًا في الأسبوع)</small></label>
+      <div class="field"><input id="units" type="number" inputmode="decimal" step="any" min="0" value="1000"><span class="unit">قطعة</span></div>
+    </div>
+    <div class="buttons full">
+      <button type="button" id="reset">رجّع مثال الأرز</button>
+    </div>
+  </form>
+
+  <div id="errors" role="alert"></div>
+
+  <div id="results">
+    <div id="verdict" class="verdict" aria-live="polite"></div>
+
+    <h2>٢) النتائج <span class="en">(Results)</span></h2>
+    <div class="cards">
+      <div class="card before">
+        <div class="label">الـ <span class="en">Margin</span> قبل العرض</div>
+        <div class="value"><span class="num" id="marginBefore"></span></div>
+        <div class="hint">السعر ناقص التكلفة، للقطعة</div>
+      </div>
+      <div class="card" id="cardMarginAfter">
+        <div class="label">الـ <span class="en">Margin</span> بعد العرض</div>
+        <div class="value"><span class="num" id="marginAfter"></span></div>
+        <div class="hint">سعر العرض <span class="num" id="promoPrice"></span> ناقص التكلفة</div>
+      </div>
+      <div class="card before">
+        <div class="label">المبيعات بعد العرض <span class="en">(Units after)</span></div>
+        <div class="value"><span class="num" id="unitsAfter"></span></div>
+        <div class="hint">قبل العرض: <span class="num" id="unitsBefore"></span></div>
+      </div>
+      <div class="card before">
+        <div class="label">الـ <span class="en">Gross Profit</span> قبل العرض</div>
+        <div class="value"><span class="num" id="gpBefore"></span></div>
+        <div class="hint">الـ <span class="en">Margin</span> في عدد القطع</div>
+      </div>
+      <div class="card" id="cardGpAfter">
+        <div class="label">الـ <span class="en">Gross Profit</span> بعد العرض</div>
+        <div class="value"><span class="num" id="gpAfter"></span></div>
+        <div class="hint">الـ <span class="en">Margin</span> الجديد في المبيعات الجديدة</div>
+      </div>
+      <div class="card" id="cardChange">
+        <div class="label">التغيير في الربح <span class="en">(Profit change)</span></div>
+        <div class="value"><span class="num" id="gpChange"></span></div>
+        <div class="hint"><span class="num" id="gpDiff"></span></div>
+      </div>
+      <div class="card before">
+        <div class="label">مرونة السعر <span class="en">(Elasticity E)</span></div>
+        <div class="value"><span class="num" id="elasticity"></span></div>
+        <div class="hint" id="elasticityHint"></div>
+      </div>
+      <div class="card" id="cardBreakEven">
+        <div class="label">الزيادة المطلوبة للتعادل <span class="en">(Break-even lift)</span></div>
+        <div class="value"><span class="num" id="breakEven"></span></div>
+        <div class="hint" id="breakEvenHint"></div>
+      </div>
+    </div>
+
+    <h2>٣) قبل وبعد</h2>
+    <div class="chart" role="img" aria-labelledby="chartGpTitle">
+      <h3 id="chartGpTitle">الـ <span class="en">Gross Profit</span> (ريال)</h3>
+      <div class="bar-row">
+        <span>قبل</span>
+        <div class="bar-track"><div class="bar before" id="barGpBefore"></div><span class="bar-value num" id="barGpBeforeVal"></span></div>
+      </div>
+      <div class="bar-row">
+        <span>بعد</span>
+        <div class="bar-track"><div class="bar" id="barGpAfter"></div><span class="bar-value num" id="barGpAfterVal"></span></div>
+      </div>
+      <div class="legend" id="gpLegend"></div>
+    </div>
+    <div class="chart" role="img" aria-labelledby="chartUnitsTitle">
+      <h3 id="chartUnitsTitle">المبيعات (قطعة)</h3>
+      <div class="bar-row">
+        <span>قبل</span>
+        <div class="bar-track"><div class="bar before" id="barUnitsBefore"></div><span class="bar-value num" id="barUnitsBeforeVal"></span></div>
+      </div>
+      <div class="bar-row">
+        <span>بعد</span>
+        <div class="bar-track"><div class="bar before" id="barUnitsAfter"></div><span class="bar-value num" id="barUnitsAfterVal"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>المعادلات المستخدمة</summary>
+    <pre>
+Margin before   = price - cost
+Promo price     = price × (1 - discount%)
+Margin after    = promo price - cost
+Units after     = units × (1 + lift%)
+GP before       = margin before × units
+GP after        = margin after × units after
+Profit change % = GP after ÷ GP before - 1
+E               = lift% ÷ (-discount%)
+Break-even lift = discount
+                  ÷ (margin before - discount)
+discount (SAR)  = price × discount%</pre>
+    <p class="note">مثال الأرز: سعر 40، تكلفة 32، خصم 10%، زيادة 25%، مبيعات 1,000.
+      الربح بينزل من 8,000 لـ 5,000 (نقص 37.5%)، والـ <span class="en">E</span> سالب 2.5، والـ <span class="en">Break-even</span> زيادة 100%.</p>
+    <p class="note">الحاسبة دي بتشوف المنتج لوحده. التخزين والـ <span class="en">Cannibalization</span> والـ <span class="en">Halo</span> مش محسوبين هنا. الشرح في <a href="../01-price-elasticity.md">صفحة مرونة السعر</a>.</p>
+  </details>
+
+  <footer>
+    كل الأرقام افتراضية للشرح.
+    <br>أنا أحمد فوده، تابعني عشان تعرف كل جديد في إدارة الفئات والتسويق.
+  </footer>
+</main>
+
+<script>
+"use strict";
+(function () {
+  var DEFAULTS = { price: 40, cost: 32, discount: 10, lift: 25, units: 1000 };
+  var EPS = 1e-9;
+  var ids = ["price", "cost", "discount", "lift", "units"];
+  var el = function (id) { return document.getElementById(id); };
+
+  // Latin digits, grouped thousands, sign kept for negatives.
+  function fmt(n, maxDigits) {
+    if (!isFinite(n)) return "—";
+    if (Math.abs(n) < EPS) n = 0;
+    return n.toLocaleString("en-US", { maximumFractionDigits: maxDigits });
+  }
+  function sar(n) { return fmt(n, 2) + " SAR"; }
+  function pct(r, signed) {
+    if (!isFinite(r)) return "—";
+    var s = fmt(r * 100, 1) + "%";
+    return signed && r > EPS ? "+" + s : s;
+  }
+  function setClass(node, base, state) { node.className = base + (state ? " " + state : ""); }
+  // Arabic text with numbers isolated left-to-right, so signs don't flip.
+  function rich(node, parts) {
+    node.textContent = "";
+    parts.forEach(function (part) {
+      if (typeof part === "string") { node.appendChild(document.createTextNode(part)); return; }
+      var b = document.createElement("bdi");
+      b.dir = "ltr";
+      b.textContent = part.n;
+      node.appendChild(b);
+    });
+  }
+
+  // Pure calculation, also exported for testing.
+  function compute(p) {
+    var r = {};
+    r.marginBefore = p.price - p.cost;
+    r.discountSar = p.price * p.discount / 100;
+    r.promoPrice = p.price - r.discountSar;
+    r.marginAfter = r.promoPrice - p.cost;
+    r.unitsBefore = p.units;
+    r.unitsAfter = p.units * (1 + p.lift / 100);
+    r.gpBefore = r.marginBefore * p.units;
+    r.gpAfter = r.marginAfter * r.unitsAfter;
+    r.gpDiff = r.gpAfter - r.gpBefore;
+    // Profit change % only makes sense if there was a profit before.
+    r.gpChange = r.gpBefore > EPS ? r.gpAfter / r.gpBefore - 1 : NaN;
+    // E = % change in units ÷ % change in price. No discount → undefined.
+    r.elasticity = p.discount > EPS ? (p.lift / 100) / (-p.discount / 100) : NaN;
+    // Break-even = discount ÷ (margin before - discount) = discount ÷ margin after.
+    if (r.marginBefore <= EPS) r.breakEvenState = "noMargin";
+    else if (r.marginAfter <= EPS) r.breakEvenState = "impossible";
+    else r.breakEvenState = "ok";
+    r.breakEven = r.breakEvenState === "ok" ? r.discountSar / r.marginAfter : NaN;
+    var scale = Math.max(1, Math.abs(r.gpBefore));
+    if (Math.abs(r.gpDiff) <= scale * 1e-9) r.verdict = "even";
+    else r.verdict = r.gpDiff > 0 ? "good" : "bad";
+    return r;
+  }
+  window.priceElasticityCompute = compute;
+
+  function readInputs() {
+    var p = {}, errors = [];
+    ids.forEach(function (id) {
+      var input = el(id);
+      var raw = input.value.trim().replace(",", ".");
+      var v = raw === "" ? NaN : Number(raw);
+      p[id] = v;
+      input.setAttribute("aria-invalid", "false");
+    });
+    function bad(id, msg) { errors.push(msg); el(id).setAttribute("aria-invalid", "true"); }
+    if (!isFinite(p.price) || p.price <= 0) bad("price", "سعر البيع لازم يكون رقم أكبر من صفر.");
+    if (!isFinite(p.cost) || p.cost < 0) bad("cost", "التكلفة لازم تكون رقم، صفر أو أكتر.");
+    if (!isFinite(p.discount) || p.discount < 0 || p.discount >= 100) bad("discount", "نسبة الخصم لازم تكون من 0 لأقل من 100.");
+    if (!isFinite(p.lift) || p.lift < -100) bad("lift", "الزيادة المتوقعة لازم تكون رقم، وأقل حاجة سالب 100.");
+    if (!isFinite(p.units) || p.units <= 0) bad("units", "المبيعات الحالية لازم تكون رقم أكبر من صفر.");
+    return { p: p, errors: errors };
+  }
+
+  function bars(beforeId, afterId, before, after, afterState) {
+    var max = Math.max(Math.abs(before), Math.abs(after), EPS);
+    var b = el(beforeId), a = el(afterId);
+    b.style.width = Math.max(0, before) / max * 100 + "%";
+    a.style.width = Math.abs(after) / max * 100 + "%";
+    if (afterState) setClass(a, "bar", afterState);
+  }
+
+  function render() {
+    var input = readInputs();
+    var errBox = el("errors"), results = el("results");
+    if (input.errors.length) {
+      errBox.innerHTML = "";
+      var ul = document.createElement("ul");
+      input.errors.forEach(function (m) {
+        var li = document.createElement("li");
+        li.textContent = m;
+        ul.appendChild(li);
+      });
+      errBox.appendChild(ul);
+      errBox.style.display = "block";
+      results.style.display = "none";
+      return;
+    }
+    errBox.style.display = "none";
+    errBox.textContent = "";
+    results.style.display = "block";
+
+    var p = input.p, r = compute(p);
+    var state = r.verdict;
+
+    el("marginBefore").textContent = sar(r.marginBefore);
+    el("marginAfter").textContent = sar(r.marginAfter);
+    el("promoPrice").textContent = sar(r.promoPrice);
+    el("unitsAfter").textContent = fmt(r.unitsAfter, 1);
+    el("unitsBefore").textContent = fmt(r.unitsBefore, 1);
+    el("gpBefore").textContent = sar(r.gpBefore);
+    el("gpAfter").textContent = sar(r.gpAfter);
+    el("gpChange").textContent = pct(r.gpChange, true);
+    el("gpDiff").textContent = (r.gpDiff > EPS ? "+" : "") + sar(r.gpDiff);
+    setClass(el("cardMarginAfter"), "card", r.marginAfter > EPS ? (r.marginAfter < r.marginBefore - EPS ? "even" : "good") : "bad");
+    setClass(el("cardGpAfter"), "card", state);
+    setClass(el("cardChange"), "card", state);
+
+    if (isFinite(r.elasticity)) {
+      el("elasticity").textContent = fmt(r.elasticity, 2);
+      el("elasticityHint").textContent = r.elasticity > EPS
+        ? "موجب: المبيعات قلّت مع الخصم، راجع الأرقام."
+        : Math.abs(r.elasticity) > 1
+        ? "أكبر من 1: الناس حساسة جدًا للسعر (Elastic)"
+        : (Math.abs(r.elasticity) < 1 ? "أقل من 1: الناس مش حساسة للسعر (Inelastic)" : "حوالي 1 (Unit elastic)");
+    } else {
+      el("elasticity").textContent = "—";
+      el("elasticityHint").textContent = "مفيش خصم، فمفيش E تتحسب.";
+    }
+
+    var be = el("breakEven"), beHint = el("breakEvenHint"), beCard = el("cardBreakEven");
+    if (r.breakEvenState === "ok") {
+      be.textContent = pct(r.breakEven, true);
+      rich(beHint, ["متوقع ", { n: pct(p.lift / 100, true) }, p.lift / 100 >= r.breakEven - EPS ? "، فوق التعادل" : "، تحت التعادل"]);
+      setClass(beCard, "card", p.lift / 100 >= r.breakEven - EPS ? "good" : "bad");
+    } else if (r.breakEvenState === "impossible") {
+      be.textContent = "—";
+      beHint.textContent = "الخصم قد الـ Margin أو أكبر: مفيش زيادة تعوّض.";
+      setClass(beCard, "card", "bad");
+    } else {
+      be.textContent = "—";
+      beHint.textContent = "السعر أقل من أو يساوي التكلفة: مفيش Margin تحسب عليه.";
+      setClass(beCard, "card", "bad");
+    }
+
+    var v = el("verdict");
+    setClass(v, "verdict", state);
+    v.textContent = "";
+    var title = document.createElement("div");
+    var detail = document.createElement("p");
+    if (r.marginBefore <= EPS) {
+      setClass(v, "verdict", "bad");
+      title.textContent = "⚠️ المنتج خسران من قبل العرض";
+      detail.textContent = "السعر أقل من أو يساوي التكلفة. راجع السعر أو التكلفة الأول.";
+    } else if (state === "good") {
+      title.textContent = "✅ العرض مربح";
+      rich(detail, ["الربح بيزيد ", { n: sar(r.gpDiff) }, ". الزيادة المتوقعة فوق الـ Break-even."]);
+    } else if (state === "bad") {
+      title.textContent = "❌ العرض خسران";
+      if (r.breakEvenState === "ok") {
+        rich(detail, ["الربح بينقص ", { n: sar(-r.gpDiff) }, ". محتاج زيادة ", { n: pct(r.breakEven) },
+          " ومتوقع ", { n: pct(p.lift / 100) }, " بس."]);
+      } else {
+        rich(detail, ["الربح بينقص ", { n: sar(-r.gpDiff) }, ". الخصم أكل الـ Margin كله، ومفيش كمية تعوّض."]);
+      }
+    } else {
+      title.textContent = "⚖️ العرض على التعادل";
+      detail.textContent = "الربح زي ما هو بالظبط: الزيادة المتوقعة قد الـ Break-even.";
+    }
+    v.appendChild(title);
+    v.appendChild(detail);
+
+    bars("barGpBefore", "barGpAfter", r.gpBefore, r.gpAfter, r.gpAfter < 0 ? "bad" : state === "even" ? "before" : state);
+    el("barGpBeforeVal").textContent = fmt(r.gpBefore, 0);
+    el("barGpAfterVal").textContent = fmt(r.gpAfter, 0);
+    el("gpLegend").textContent = r.gpAfter < 0 ? "الربح بعد العرض بالسالب: العرض بيبيع تحت التكلفة." : "";
+    bars("barUnitsBefore", "barUnitsAfter", r.unitsBefore, r.unitsAfter, null);
+    el("barUnitsBeforeVal").textContent = fmt(r.unitsBefore, 0);
+    el("barUnitsAfterVal").textContent = fmt(r.unitsAfter, 0);
+  }
+
+  ids.forEach(function (id) { el(id).addEventListener("input", render); });
+  el("calc").addEventListener("submit", function (e) { e.preventDefault(); });
+  el("reset").addEventListener("click", function () {
+    ids.forEach(function (id) { el(id).value = DEFAULTS[id]; });
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
