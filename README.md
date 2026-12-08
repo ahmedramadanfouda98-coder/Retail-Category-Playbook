@@ -21,9 +21,10 @@ A practical, open-source playbook for **category management** in retail: concept
 | [`01-concepts/`](01-concepts/) | Category management core: definition and roles, 8-step process, assortment and SKU rationalization, add/delist decision tree, shelf space and planogram, category review | أساسيات إدارة الفئات: الأدوار، الخطوات الثماني، التشكيلة، شجرة القرار، البلانوجرام، مراجعة الفئة |
 | `02-excel-formulas/` | Ready-to-use Excel formulas for category analysis | معادلات Excel جاهزة لتحليل الفئة |
 | `03-ai-prompts/` | Prompts and AI skills: upload your file and get a structured analysis | Prompts جاهزة: ارفع ملفك وخد تحليل منظم |
-| `04-case-studies/` | Applied case studies on open retail datasets | دراسات تطبيقية على بيانات ريتيل مفتوحة |
+| [`04-case-studies/`](04-case-studies/) | Applied case studies on open retail datasets | دراسات تطبيقية على بيانات ريتيل مفتوحة |
 | `05-templates/` | Templates: category plan, scorecard, supplier review, promo plan | قوالب: خطة فئة، سكوركارد، عرض للمورد، خطة عروض |
 | `06-cross-functional/` | Where categories meet marketing, buying and inventory | تقاطع الفئات مع التسويق والمشتريات والمخزون |
+| [`07-data-analysis-and-kpis/`](07-data-analysis-and-kpis/) | SKU and category tracking (dashboards, ABC by sales and GP, slow/dead stock, new products), KPI library and KPI tree, labs on open data (basket, RFM, forecasting, promo, elasticity, assortment gaps, store clustering) in Excel/SQL/Python, review workflow, 11 Claude skills, synthetic data generator, Excel scorecard | متابعة المنتجات والفئات، مكتبة المؤشرات، تحليلات عملية بـ Excel وSQL وPython، روتين المراجعة، ومهارات Claude |
 | [`08-pricing/`](08-pricing/) | Elasticity, price ladders, KVIs and price image, margin vs volume, competitor monitoring, private label | المرونة، سلالم الأسعار، المنتجات الحساسة، الهامش مقابل الحجم، مراقبة المنافسين، العلامة الخاصة |
 | [`09-promotions/`](09-promotions/) | Promo calendar, mechanics, baseline and uplift, cannibalization and halo, promo ROI | تقويم العروض، الآليات، خط الأساس، التهام المبيعات، العائد على العرض |
 

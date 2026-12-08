@@ -1,0 +1,5 @@
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1
+scikit-learn>=1.3   # optional: store_clustering.py falls back to numpy k-means
+matplotlib>=3.7     # optional: chart templates
