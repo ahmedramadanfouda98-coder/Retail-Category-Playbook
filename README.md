@@ -18,7 +18,7 @@ A practical, open-source playbook for **category management** in retail: concept
 
 | Folder | What's inside | المحتوى |
 |---|---|---|
-| `01-concepts/` | Category management concepts explained simply, with presentation-ready outlines | شرح مبسط للمفاهيم بعروض قابلة للتقديم |
+| [`01-concepts/`](01-concepts/) | Category management core: definition and roles, 8-step process, assortment and SKU rationalization, add/delist decision tree, shelf space and planogram, category review | أساسيات إدارة الفئات: الأدوار، الخطوات الثماني، التشكيلة، شجرة القرار، البلانوجرام، مراجعة الفئة |
 | `02-excel-formulas/` | Ready-to-use Excel formulas for category analysis | معادلات Excel جاهزة لتحليل الفئة |
 | `03-ai-prompts/` | Prompts and AI skills: upload your file and get a structured analysis | Prompts جاهزة: ارفع ملفك وخد تحليل منظم |
 | `04-case-studies/` | Applied case studies on open retail datasets | دراسات تطبيقية على بيانات ريتيل مفتوحة |
