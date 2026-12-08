@@ -24,6 +24,8 @@ A practical, open-source playbook for **category management** in retail: concept
 | `04-case-studies/` | Applied case studies on open retail datasets | دراسات تطبيقية على بيانات ريتيل مفتوحة |
 | `05-templates/` | Templates: category plan, scorecard, supplier review, promo plan | قوالب: خطة فئة، سكوركارد، عرض للمورد، خطة عروض |
 | `06-cross-functional/` | Where categories meet marketing, buying and inventory | تقاطع الفئات مع التسويق والمشتريات والمخزون |
+| [`08-pricing/`](08-pricing/) | Elasticity, price ladders, KVIs and price image, margin vs volume, competitor monitoring, private label | المرونة، سلالم الأسعار، المنتجات الحساسة، الهامش مقابل الحجم، مراقبة المنافسين، العلامة الخاصة |
+| [`09-promotions/`](09-promotions/) | Promo calendar, mechanics, baseline and uplift, cannibalization and halo, promo ROI | تقويم العروض، الآليات، خط الأساس، التهام المبيعات، العائد على العرض |
 
 ---
 
