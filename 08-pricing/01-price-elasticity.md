@@ -1,5 +1,7 @@
 # مرونة السعر (Price Elasticity)
 
+> 📄 [حمّل ملخص PDF لمرونة السعر](price-elasticity.pdf)
+
 > 🧮 **جرّب [الحاسبة التفاعلية](https://ahmedramadanfouda98-coder.github.io/Retail-Category-Playbook/08-pricing/calculator/)**: حط السعر والتكلفة والخصم، وشوف العرض مربح ولا خسران.
 > على GitHub الملف بيفتح ككود. نزّله وافتحه في المتصفح، أو افتحه من GitHub Pages لو مفعّلة.
 
