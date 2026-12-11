@@ -14,6 +14,7 @@
 | 6 | [`06-private-label-pricing-and-strategy.md`](06-private-label-pricing-and-strategy.md) | Position private label tiers, set the gap to national brands, model PL margin mix |
 | Q | [`practice-questions.md`](practice-questions.md) | 20 practice questions with answers |
 | C | [Live calculator](https://ahmedramadanfouda98-coder.github.io/Retail-Category-Playbook/08-pricing/calculator/) | Promo calculator in Arabic (single HTML file, works offline): margin, gross profit before/after, E, break-even and a verdict |
+| T | [`tools/`](tools/) | Pricing toolkit (static, runs in the browser, no uploads): Price Ladder Auditor + Visualizer, Gap Filler, Promo Ladder Checker, Value-per-Active Comparator. See [`tools/README.md`](tools/README.md) |
 
 ## Pricing cheat sheet | ملخص المعادلات
 

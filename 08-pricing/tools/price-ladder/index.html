@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing leaves this page: scripts and styles come only from this site, and fetch/XHR/forms are blocked. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>مدقّق سلّم الأسعار والرسمة (Price Ladder Auditor + Visualizer)</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<a class="skip" href="#auditor">انتقل للنتايج</a>
+<main class="wide">
+  <p class="crumbs"><a href="../">← كل أدوات التسعير</a></p>
+  <h1>مدقّق سلّم الأسعار <span class="en" lang="en" dir="ltr">(Price Ladder Auditor)</span> + الرسمة <span class="en" lang="en" dir="ltr">(Ladder Visualizer)</span></h1>
+  <p class="note">بيقيس الـ Tier gap والـ Price point steps والـ Size curve من ملف أسعار. كل الحساب جوه المتصفح بتاعك: الملف مش بيترفع لأي سيرفر.</p>
+  <div class="callout">الأعلام هنا مؤشرات (Heuristics) مش دليل. السعر لوحده عمره ما يكفي لقرار شيل منتج (Delisting): بص على المبيعات والـ Margin ودور المنتج في الفئة قبل أي قرار.</div>
+
+  <section class="card" aria-labelledby="data-h">
+    <h2 id="data-h">1. البيانات</h2>
+    <p class="note">المثال افتراضي بالريال السعودي (SAR)، ومفيش فيه بيانات شركة أو عميل حقيقي. عدّل فيه براحتك، أو افتح ملفك.</p>
+    <label for="file">افتح ملف CSV أو XLSX
+      <small>بيتقرا محليًا بس. الـ formulas مش بتتنفذ، والـ macros مش بتتقرا. أقصى حجم 5 MB و 5000 صف.</small>
+    </label>
+    <input id="file" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    <p class="note">الـ Template: <a href="../samples/price-ladder-template.csv" download>نزّل CSV</a> · <a href="../samples/price-ladder-template.xlsx" download>نزّل XLSX</a>. الأعمدة: <span class="en" dir="ltr" lang="en">sku, subcategory, brand, product_family_id, tier, pack_size, unit, regular_price, promo_price</span> (الأخير اختياري).</p>
+    <label for="csv">البيانات (CSV) — تقدر تعدّلها هنا
+      <small>الوحدات: ml أو l أو g أو kg أو count. سيب promo_price فاضي لو مفيش عرض.</small>
+    </label>
+    <textarea id="csv" spellcheck="false" autocomplete="off" aria-describedby="data-msgs"></textarea>
+    <label for="tiers">ترتيب الدرجات (Tier order) من الأرخص للأغلى
+      <small>افصل بفاصلة. أي tier في البيانات لازم يبقى هنا.</small>
+    </label>
+    <input id="tiers" type="text" autocomplete="off">
+    <div class="buttons">
+      <button type="button" id="analyze">حلّل البيانات</button>
+      <button type="button" id="reset" class="secondary">رجّع المثال الافتراضي</button>
+    </div>
+    <div id="data-msgs" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="filters-h">
+    <h2 id="filters-h">2. الفلاتر (مشتركة بين الجدول والرسمة)</h2>
+    <div class="grid">
+      <div>
+        <label for="group">الفئة الفرعية (Subcategory)</label>
+        <select id="group"></select>
+      </div>
+      <div>
+        <label for="refsize">الحجم المرجعي (Reference size)
+          <small>الـ Tier gap بيتقاس بين أحجام متساوية بس.</small>
+        </label>
+        <select id="refsize"></select>
+      </div>
+    </div>
+    <fieldset>
+      <legend>السعر</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="scenario" value="regular" checked> العادي (Regular)</label>
+        <label><input type="radio" name="scenario" value="promo"> أثناء العرض (Promo)</label>
+      </div>
+      <p class="hint">في الـ Promo: أي منتج من غير سعر عرض بيتحسب بسعره العادي.</p>
+    </fieldset>
+    <details>
+      <summary>حدود الأعلام (Heuristics) — تقدر تغيّرها</summary>
+      <p class="hint">نقط بداية من الدرس، مش قانون. سيب الخانة فاضية عشان تقفل العلم ده.</p>
+      <div class="grid">
+        <div><label for="th-tier-small">Tier gap أقل من (%) = قريب أوي</label><input id="th-tier-small" class="ltr" type="text" inputmode="decimal"></div>
+        <div><label for="th-tier-large">Tier gap أكبر من (%) = فجوة</label><input id="th-tier-large" class="ltr" type="text" inputmode="decimal"></div>
+        <div><label for="th-step-small">Step جوه الدرجة أقل من (%)</label><input id="th-step-small" class="ltr" type="text" inputmode="decimal"></div>
+        <div><label for="th-step-large">Step جوه الدرجة أكبر من (%)</label><input id="th-step-large" class="ltr" type="text" inputmode="decimal"></div>
+      </div>
+      <div id="th-msgs" aria-live="polite"></div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="counts-h">
+    <h2 id="counts-h">3. العدد الكلي للأعلام (كل الفئات)</h2>
+    <p class="note">كل فئة بالحجم المرجعي المختار ليها. العادي والعرض متحسبين كل واحد لوحده.</p>
+    <div id="counts"></div>
+  </section>
+
+  <div class="side-by-side">
+    <section class="card" id="auditor" aria-labelledby="auditor-h" tabindex="-1">
+      <h2 id="auditor-h">4. المدقّق <span class="en" lang="en" dir="ltr">(Auditor)</span></h2>
+      <div id="audit" aria-live="polite"></div>
+    </section>
+    <section class="card" id="visualizer" aria-labelledby="viz-h" tabindex="-1">
+      <h2 id="viz-h">5. الرسمة <span class="en" lang="en" dir="ltr">(Ladder Visualizer)</span></h2>
+      <p class="note">كل نقطة سعر رف على مقياس واحد. اللون والشكل والاسم بيوضحوا الـ Tier. دوس على نقطة (أو Tab ثم Enter) عشان تشوف تفاصيلها والنقط القريبة منها.</p>
+      <div class="buttons" role="group" aria-label="طريقة العرض">
+        <button type="button" class="small" id="view-chart" aria-pressed="true">رسمة</button>
+        <button type="button" class="small" id="view-table" aria-pressed="false">جدول</button>
+      </div>
+      <div id="viz-chart">
+        <ul class="legend" id="legend" aria-label="مفتاح الدرجات"></ul>
+        <div class="chart-wrap" id="chart"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+      <div id="viz-table" hidden></div>
+    </section>
+  </div>
+  <footer>أداة تعليمية. الأرقام افتراضية. شيك على الـ Margin وعلى بيانات المبيعات قبل أي قرار.</footer>
+</main>
+<script src="../shared/calc.js"></script>
+<script src="../shared/io.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

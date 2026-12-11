@@ -1,0 +1,15 @@
+sku,subcategory,brand,product_family_id,tier,pack_size,unit,regular_price,promo_price
+SH-PL-400,Shampoo,Store Brand,PL-SH-BASIC,Entry,400,ml,9.95,
+SH-PL-800,Shampoo,Store Brand,PL-SH-BASIC,Entry,800,ml,19.90,
+SH-A-400,Shampoo,Brand A,A-SH-SOFT,Mainstream,400,ml,16.95,14.95
+SH-B-200,Shampoo,Brand B,B-SH-CLASSIC,Mainstream,200,ml,11.50,
+SH-B-400,Shampoo,Brand B,B-SH-CLASSIC,Mainstream,400,ml,18.95,
+SH-B-700,Shampoo,Brand B,B-SH-CLASSIC,Mainstream,700,ml,34.95,
+SH-B-AD-700,Shampoo,Brand B,B-SH-ANTIDANDRUFF,Mainstream,700,ml,29.95,
+SH-C-400,Shampoo,Brand C,C-SH-SENSITIVE,Premium,400,ml,32.95,
+CO-PL-400,Conditioner,Store Brand,PL-CO-BASIC,Entry,400,ml,10.95,
+CO-C-400,Conditioner,Brand C,C-CO-SENSITIVE,Premium,400,ml,34.95,
+DI-PL-40,Diapers size 4,Store Brand,PL-DI-4,Entry,40,count,39.95,
+DI-D-40,Diapers size 4,Brand D,D-DI-4,Mainstream,40,count,59.95,44.95
+DI-D-80,Diapers size 4,Brand D,D-DI-4,Mainstream,80,count,109.95,
+DI-E-40,Diapers size 4,Brand E,E-DI-4,Premium,40,count,79.95,
