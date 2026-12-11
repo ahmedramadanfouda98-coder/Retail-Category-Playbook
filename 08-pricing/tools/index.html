@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing leaves this page: scripts and styles come only from this site, and fetch/XHR/forms are blocked. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>أدوات التسعير (Pricing Toolkit)</title>
+<link rel="stylesheet" href="shared/style.css">
+</head>
+<body>
+<main>
+  <p class="crumbs">الدرس المرتبط: <a href="https://github.com/ahmedramadanfouda98-coder/Retail-Category-Playbook/blob/main/08-pricing/02-price-ladders-and-architecture.md">سلالم الأسعار (02-price-ladders-and-architecture)</a></p>
+  <h1>أدوات التسعير <span class="en" lang="en" dir="ltr">(Pricing Toolkit)</span></h1>
+  <p class="note">خمس أدوات صغيرة لدرس سلالم الأسعار. كل واحدة فيها مثال افتراضي بالريال (SAR) تقدر تعدّله، وزرار يرجّع المثال.</p>
+  <div class="callout info">كل الحساب جوه المتصفح بتاعك. مفيش سيرفر، ولا Analytics، ولا سكريبتات من بره. الملفات اللي بتفتحها (CSV / XLSX) بتتقرا محليًا ومش بتترفع لأي مكان.</div>
+  <ul class="tool-list">
+    <li>
+      <a href="price-ladder/#auditor">1. مدقّق سلّم الأسعار (Price Ladder Auditor)</a>
+      <p class="note">افتح CSV أو XLSX: بيقيس الـ Tier gap عند حجم مرجعي، والـ Price point steps جوه كل درجة، والـ Size curve لكل product family، للأسعار العادية والعرض كل واحد لوحده.</p>
+    </li>
+    <li>
+      <a href="price-ladder/#visualizer">2. رسمة السلّم (Ladder Visualizer)</a>
+      <p class="note">جنب المدقّق في نفس الصفحة، بنفس البيانات والفلاتر: أسعار الرف كنقط على مقياس واحد، بلون وشكل واسم لكل Tier، وجدول بديل للموبايل.</p>
+    </li>
+    <li>
+      <a href="gap-filler/">3. مالي الفجوة (Gap Filler)</a>
+      <p class="note">بين سعرين: أسعار في النص الـ gap بتاعها من الناحيتين جوه الـ band، وأسعار .95 بعد ما نراجعها.</p>
+    </li>
+    <li>
+      <a href="promo-ladder/">4. فاحص سلّم العرض (Promo Ladder Checker)</a>
+      <p class="note">أحجام نفس المنتج قبل وأثناء العرض: سعر الوحدة، القلب، ونقط التحول لأي زوج أحجام.</p>
+    </li>
+    <li>
+      <a href="value-per-active/">5. مقارنة التكلفة لكل مادة فعالة (Value-per-Active)</a>
+      <p class="note">SAR لكل 100 mg من نفس المادة الفعالة بالظبط، بعد توحيد «لكل وحدة» و«لكل جرعة».</p>
+    </li>
+  </ul>
+  <h2>ملفات</h2>
+  <ul>
+    <li><a href="samples/price-ladder-template.csv" download>Template للمدقّق (CSV)</a> · <a href="samples/price-ladder-template.xlsx" download>(XLSX)</a></li>
+    <li><a href="README.md">README: إزاي تشغّلها وتختبرها</a></li>
+  </ul>
+  <footer>أدوات تعليمية. كل الأمثلة افتراضية، ومفيهاش بيانات شركة أو عميل حقيقي. الأعلام مؤشرات، مش قرارات.</footer>
+</main>
+</body>
+</html>

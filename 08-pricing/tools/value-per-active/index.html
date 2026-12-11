@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing leaves this page: scripts and styles come only from this site, and fetch/XHR/forms are blocked. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>مقارنة التكلفة لكل مادة فعالة (Value-per-Active Comparator)</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<main>
+  <p class="crumbs"><a href="../">← كل أدوات التسعير</a></p>
+  <h1>مقارنة التكلفة لكل مادة فعالة <span class="en" lang="en" dir="ltr">(Value-per-Active Comparator)</span></h1>
+  <p class="note">بتحسب بتدفع كام في كل 100 mg من نفس المادة الفعالة، بعد ما توحّد قراية الـ Label (لكل وحدة ولا لكل جرعة، و mg ولا g ولا mcg).</p>
+  <div class="callout">الرقم ده بيقارن <strong>التكلفة بس</strong>. ما بيقولش أنهي منتج جودته أحسن، ولا إن المنتجات متساوية علاجيًا (Equivalence)، ولا الجرعة المناسبة، ولا أنهي يناسب شخص معين. ده قرار الصيدلي أو الطبيب.</div>
+  <div class="callout info">بنقارن بس المنتجات اللي ليها نفس اسم المادة الفعالة أو نفس التركيبة المحددة بالظبط (مثلًا إجمالي <span class="en" dir="ltr" lang="en">EPA+DHA</span>). أسماء مختلفة = مجموعات منفصلة، ومفيش ترتيب بينها.</div>
+
+  <section class="card" aria-labelledby="in-h">
+    <h2 id="in-h">المنتجات (مثال افتراضي بالريال؛ مش براندات حقيقية)</h2>
+    <div class="rows-editor" id="rows"></div>
+    <div class="buttons">
+      <button type="button" id="add" class="secondary">+ ضيف منتج</button>
+      <button type="button" id="reset" class="secondary">رجّع المثال الافتراضي</button>
+    </div>
+    <div id="msgs" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="out-h">
+    <h2 id="out-h">النتيجة: SAR لكل 100 mg</h2>
+    <div id="out" aria-live="polite"></div>
+  </section>
+  <section class="card" aria-labelledby="how-h">
+    <h2 id="how-h">بنحسب إزاي؟</h2>
+    <p><span class="en" dir="ltr" lang="en">mg per unit = label amount (in mg) ÷ units per serving</span></p>
+    <p><span class="en" dir="ltr" lang="en">total mg = units per pack × mg per unit</span></p>
+    <p><span class="en" dir="ltr" lang="en">SAR per 100 mg = pack price ÷ (total mg ÷ 100)</span></p>
+    <p class="note">لو الـ Label مكتوب «لكل وحدة»، وحدات الجرعة = 1. التحويل: 1 g = 1000 mg، و 1 mcg = 0.001 mg. وحدات زي IU مش بتتحول لـ mg هنا.</p>
+  </section>
+  <footer>أداة تعليمية. الأرقام افتراضية ومش لبراندات حقيقية.</footer>
+</main>
+<script src="../shared/calc.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

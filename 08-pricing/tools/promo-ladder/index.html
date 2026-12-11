@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing leaves this page: scripts and styles come only from this site, and fetch/XHR/forms are blocked. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>فاحص سلّم العرض (Promo Ladder Checker)</title>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<main>
+  <p class="crumbs"><a href="../">← كل أدوات التسعير</a></p>
+  <h1>فاحص سلّم العرض <span class="en" lang="en" dir="ltr">(Promo Ladder Checker)</span></h1>
+  <p class="note">قارن حجمين أو أكتر من نفس المنتج قبل العرض وأثناءه: العبوة الأكبر لسه أرخص في الوحدة؟</p>
+  <div class="callout">دي فحوصات، مش تعليمات إنك تنزّل أسعار. قبل أي تغيير: شيك على الـ Margin وتمويل المورد، واسأل: القلب المؤقت ده مقصود (مثلًا تجربة عبوة صغيرة لفترة محدودة)؟</div>
+
+  <section class="card" aria-labelledby="in-h">
+    <h2 id="in-h">المنتج (مثال افتراضي بالريال)</h2>
+    <div class="grid">
+      <div><label for="pname">اسم المنتج<small>للعرض بس</small></label><input id="pname" type="text" autocomplete="off" maxlength="120"></div>
+      <div><label for="unit">وحدة الحجم (لكل الأحجام)</label>
+        <select id="unit"><option value="count">count (عدد قطع)</option><option value="ml">ml</option><option value="g">g</option></select></div>
+    </div>
+    <div class="rows-editor" id="rows"></div>
+    <div class="buttons">
+      <button type="button" id="add" class="secondary">+ ضيف حجم</button>
+      <button type="button" id="reset" class="secondary">رجّع المثال الافتراضي</button>
+    </div>
+    <div id="msgs" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="curve-h">
+    <h2 id="curve-h">سعر الوحدة والـ Size curve كله</h2>
+    <p class="note">بيتعاد فحصه تلقائيًا مع أي تغيير في أي خانة.</p>
+    <div id="curve" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="bp-h">
+    <h2 id="bp-h">نقط التحول (Breakpoints) لزوج أحجام</h2>
+    <div class="grid">
+      <div><label for="small">العبوة الأصغر</label><select id="small"></select></div>
+      <div><label for="large">العبوة الأكبر</label><select id="large"></select></div>
+    </div>
+    <fieldset>
+      <legend>على أنهي أسعار؟</legend>
+      <div class="radio-row">
+        <label><input type="radio" name="bpsc" value="promo" checked> أثناء العرض</label>
+        <label><input type="radio" name="bpsc" value="regular"> العادي</label>
+      </div>
+    </fieldset>
+    <div id="bp" aria-live="polite"></div>
+  </section>
+  <footer>أداة تعليمية. الأرقام افتراضية.</footer>
+</main>
+<script src="../shared/calc.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
