@@ -1,68 +1,729 @@
 # Price Ladders & Price Architecture | سلالم الأسعار وهيكلة الأسعار
 
-> **ملخص بالعربي:** سلّم الأسعار هو ترتيب المنتجات داخل الفئة من الأرخص للأغلى (اقتصادي، متوسط، ممتاز) بفجوات سعرية واضحة تسمح للعميل أن "يطلع" درجة. القاعدة العملية: فجوة 20–40% بين كل درجة، وسعر الوحدة (لكل كجم أو لتر) يجب أن ينخفض كلما كبر الحجم. لو العبوة الكبيرة أغلى لكل لتر من الصغيرة فهذا "سلم مقلوب" يجب تصحيحه. يشمل الملف مثالًا رقميًا، معادلات Excel لفحص الفجوات، وكود Python.
+> **ملخص:** سلّم الأسعار (Price ladder) هو ترتيب المنتجات جوه الفئة من الأرخص للأغلى في درجات واضحة، عشان كل عميل يلاقي سعر يدخل منه، وسبب يخليه يطلع درجة.
+> في الصفحة دي: إزاي تقيس المسافة بين الدرجات، وإمتى سعرين يبقوا لازقين في بعض، وليه العبوة الكبيرة لازم تبقى أرخص في الوحدة، وإمتى تقارن بالكمية وإمتى تقارن بالقيمة، وإزاي العرض ممكن يقلب السلّم.
+
+> كل الأرقام في الصفحة دي افتراضية (hypothetical) للشرح.
+> مفيش أي بيانات لشركة أو مورد أو عميل حقيقي.
+> الأسعار بالريال وشاملة الضريبة، إلا لو مكتوب غير كده.
+
+**في الصفحة دي:**
+
+1. [قرار على الرف: شامبو بين 9.95 و 16.95](#hook)
+2. [الـ Tiers والـ Gaps: درجات السلّم](#tiers)
+3. [الـ Price points جوه نفس الدرجة](#price-points)
+4. [الـ Size-price curve: العبوة الأكبر لازم تبقى أرخص في الوحدة](#size-curve)
+5. [الكمية ولا القيمة؟](#quantity-vs-value)
+6. [لما العرض يقلب السلّم](#promo)
+7. [قبل ما تشيل منتج: بص على الداتا دي](#before-delist)
+8. [الخلاصة وأسئلة تختبر بيها نفسك](#practice)
+9. [إضافات للي عايز يتعمق](#extras)
 
 ---
 
-## 1. Concept note
+<a id="hook"></a>
 
-**Price architecture** = how price points are spread across a category so each shopper finds an entry point and a reason to trade up.
+## 1️⃣ قرار على الرف: شامبو بين 9.95 و 16.95
 
-Three building blocks:
+> مثال افتراضي: رف شامبو 400 ml في صيدلية.
 
-1. **Tiers (good / better / best).** Typically: entry (often private label), mainstream (national brands), premium (specialist or imported).
-2. **Price points within a tier.** Few, clear points beat many close ones. 14.95, 15.25 and 15.50 on the same shelf confuse the shopper and look careless.
-3. **Size-price curve.** Price per base unit (per kg, L, 100 ml, per wash, per tablet) should fall as pack size grows. Shoppers trust a store that rewards bigger packs.
+على الرف شامبو العلامة الخاصة بـ 9.95.
+الـ Private label (أو العلامة الخاصة): منتج باسم السلسلة نفسها.
+البراند اللي بعده على طول بـ 16.95.
 
-### Rules of thumb (indicative, test on your data)
+عميل عايز «حاجة أحسن شوية» من الأرخص.
+مش لاقي حاجة في النص.
 
-| Rule | Typical band | Why |
-|---|---|---|
-| Gap between tiers (same size) | 20-40% | Below ~15% the cheaper item looks suspicious or the dearer one looks unjustified. Above ~60% there is a hole where a competitor can sit |
-| Gap between price points within a tier | ≥ 5-10% | Smaller gaps do not change choice; they only add complexity |
-| Per-unit discount for larger pack | 10-25% per size step | Encourages trade up; inverted curves damage trust |
-| Number of price points in a sub-category | 3-7 | More creates choice overload on the shelf |
+فبيعمل واحدة من التلاتة:
+
+- ياخد الرخيص، وانت تخسر فرصة إنه يدفع أكتر.
+- ياخد الغالي وهو مش مقتنع، ويمكن ما يرجعش ياخده.
+- يروح لمنافس عنده سعر في النص.
+
+الـ Price architecture (هيكلة الأسعار) هي إنك تحط الأسعار جوه الفئة بنظام، مش واحد واحد.
+الهدف حاجتين:
+
+1. كل عميل يلاقي سعر يدخل منه.
+2. يلاقي سبب واضح يطلع درجة. ده اسمه Trade up.
+
+الصفحة دي بتساعدك تجاوب على 4 أسئلة:
+
+- أسعّر المنتج ده بكام؟
+- أضيف منتج في أنهي فجوة؟
+- أشيل أنهي منتج مكرر؟
+- العبوة الكبيرة سعرها منطقي ولا لأ؟
 
 ---
 
-## 2. Worked example (synthetic): shampoo 400 ml, KSA pharmacy chain
+<a id="tiers"></a>
 
-| Tier | Item | Shelf price (SAR) | Gap to tier below | Net price ex VAT | Cost | Margin % |
-|---|---|---|---|---|---|---|
-| Entry | PL shampoo 400 ml | 9.95 | - | 8.65 | 5.20 | 39.9% |
-| Mainstream low | Brand A 400 ml | 16.95 | +70% | 14.74 | 10.60 | 28.1% |
-| Mainstream | Brand B 400 ml | 18.95 | +12% | 16.48 | 11.90 | 27.8% |
-| Premium | Brand C 400 ml | 32.95 | +74% | 28.65 | 18.50 | 35.4% |
+## 2️⃣ الـ Tiers والـ Gaps: درجات السلّم
 
-**Diagnosis**
+### الإحساس الأول
 
-- Entry → Brand A gap is 70%: too wide. A shopper who wants "a bit better than PL" has nothing between 9.95 and 16.95. Option: add a PL+ (premium private label) at ~12.95 (+30%).
-- Brand A → Brand B gap 12%: too close. They split the same shopper. Keep the stronger one at full range and reduce the other to its two best variants.
-- Mainstream → premium 74%: acceptable for a premium tier only if Brand C carries a clear benefit (salon, dermatological). Otherwise add a 24.95 "masstige" point.
+فكّر في سلّم العمارة.
+لو الدرجة واطية أوي (2 سم)، محدش هيحس إنه طلع.
+ولو عالية أوي (متر)، محدش هيقدر يطلعها.
 
-### Size-price curve check (same brand)
+سلّم الأسعار نفس الفكرة بالظبط.
 
-| Pack | Price (SAR) | Price per 100 ml | Change per size step |
+### المصطلحات
+
+- الـ Tier: درجة سعرية. غالبًا 3 درجات، واسمهم المشهور Good / Better / Best:
+  - **Entry**: الأرخص، وغالبًا علامة خاصة، بس مش دايمًا. ممكن يبقى براند رخيص.
+  - **Mainstream**: البراندات المعروفة.
+  - **Premium**: المتخصص أو المستورد.
+- الـ Gap: الفرق بالنسبة المئوية بين أرخص منتج في درجة، وأرخص منتج في الدرجة اللي تحتها، لنفس الحجم.
+
+### المعادلة
+
+```
+Gap % = (higher price ÷ lower price) - 1
+```
+
+### نقطة بداية، مش قانون
+
+<div dir="rtl">
+
+| الـ Gap | المعنى |
+|---|---|
+| أقل من حوالي 15% | قريبين أوي (Too close): العميل مش شايف سبب للفرق |
+| من 20% لـ 40% | نقطة بداية معقولة لدرجتين ورا بعض |
+| أكتر من حوالي 60% | فجوة (Hole): عميل مش لاقي حاجة، ومنافس ممكن يدخل فيها |
+
+</div>
+
+الأرقام دي قواعد عامة (Rules of thumb).
+ما لقيناش دراسة بتثبت رقم 20–40% بالظبط.
+ابدأ بيها، وبعدين اختبرها على مبيعاتك.
+
+### الحساب خطوة بخطوة
+
+> مثال افتراضي: شامبو 400 ml.
+
+<div dir="rtl">
+
+| الدرجة | المنتج | السعر | الـ Gap عن اللي تحته |
+|---|---|---|---|
+| Entry | علامة خاصة | 9.95 | - |
+| Mainstream | Brand A | 16.95 | +70% ❌ فجوة |
+| Mainstream | Brand B | 18.95 | +12% ❌ قريبين أوي |
+| Premium | Brand C | 32.95 | +74% ⚠️ |
+
+</div>
+
+```
+A vs PL:  16.95 ÷ 9.95  - 1 = +70.4%
+B vs A:   18.95 ÷ 16.95 - 1 = +11.8%
+C vs B:   32.95 ÷ 18.95 - 1 = +73.9%
+```
+
+### يعني إيه على الرف؟
+
+**الـ 70% بين العلامة الخاصة و A:**
+العميل اللي عايز «أحسن شوية» مش لاقي حاجة.
+الحل: تضيف علامة خاصة أعلى درجة (PL+) بـ 12.95.
+
+```
+PL+ vs PL: 12.95 ÷ 9.95  - 1 = +30.2% ✅
+A vs PL+:  16.95 ÷ 12.95 - 1 = +30.9% ✅
+```
+
+**الـ 12% بين A و B:**
+الاتنين بيتخانقوا على نفس العميل.
+سيب الأقوى بتشكيلته كاملة، وقلّل التاني لأحسن نوعين (variants).
+قبل ما تختار، بص على [الداتا دي](#before-delist).
+
+**الـ 74% بين B و C:**
+مقبولة لو C ليه فايدة العميل شايفها (مثلًا مكتوب عليه إنه مجرّب على البشرة الحساسة).
+لو مفيش فايدة واضحة، فكّر في سعر في النص حوالي 24.95.
+
+```
+24.95 ÷ 18.95 - 1 = +31.7%
+32.95 ÷ 24.95 - 1 = +32.1%
+```
+
+### قبل وبعد (رسمة)
+
+طول الخط على قد السعر.
+
+```
+BEFORE                       gap
+ 9.95 ▇▇▇▇▇      PL
+16.95 ▇▇▇▇▇▇▇▇▇  A           +70% ❌
+18.95 ▇▇▇▇▇▇▇▇▇▇ B           +12% ❌
+32.95 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ C   +74% ⚠️
+
+AFTER
+ 9.95 ▇▇▇▇▇      PL
+12.95 ▇▇▇▇▇▇▇    PL+  (new)  +30% ✅
+16.95 ▇▇▇▇▇▇▇▇▇  A           +31% ✅
+18.95 ▇▇▇▇▇▇▇▇▇▇ B  (2 SKUs only)
+32.95 ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ C
+      benefit shown on shelf tag
+```
+
+لاحظ إن B لسه على الرف بنفس السعر.
+بس بقى نوعين بس، فبقى سعر جوه الـ Mainstream، مش درجة لوحده.
+
+### الفايدة الواضحة بتكبّر الـ Gap المقبول
+
+كل ما الفرق في الفايدة يكون أوضح للعميل، كل ما الـ Gap يستحمل يكبر.
+في الإلكترونيات مثلًا، الفرق بين درجات الشاشات غالبًا أكبر من 40%.
+بس لازم الفرق في المواصفات يبان على بطاقة السعر (زي الـ Refresh rate ونوع الشاشة).
+
+```
+55" TV: 1,699 → 2,499 → 4,299
+2,499 ÷ 1,699 - 1 = +47%
+4,299 ÷ 2,499 - 1 = +72%
+```
+
+### ❌ الغلطة الشائعة
+
+تضيف منتج جديد في الفجوة من غير ما تتأكد إن فيه عملاء فعلًا بيدوروا على السعر ده.
+بص الأول: فيه براند تاني ممكن يقعد في الفجوة؟ وفيه مبيعات ضايعة فعلًا؟
+
+### 🎯 يوم الإتنين في المحل
+
+اختار فئة فرعية واحدة (شامبو 400 ml مثلًا).
+اكتب أرخص سعر في كل درجة، واحسب الـ Gap.
+أي رقم أقل من 15% أو أكتر من 60% علّم عليه، واسأل: ده تكرار ولا فجوة؟
+
+---
+
+<a id="price-points"></a>
+
+## 3️⃣ الـ Price points جوه نفس الدرجة
+
+### الإحساس الأول
+
+قدامك 3 علب بـ 14.95 و 15.25 و 15.50.
+دماغك مش هتحس بفرق، فهتختار بالشكل أو بالصدفة.
+الفرق الصغير ده مش بيساعد العميل يقرر، وكمان بيخلي الرف شكله مش مترتب.
+
+### الـ Tier غير الـ Price point
+
+- الـ Price point: رقم السعر نفسه اللي العميل بيشوفه على الرف.
+- الـ Tier: درجة فيها كذا Price point.
+
+يعني 4 معاجين أسنان بـ 12.95 و 13.45 و 13.95 و 17.95 في الـ Mainstream مش 4 درجات.
+دول 4 Price points جوه درجة واحدة.
+
+ليه الفرق ده مهم؟
+لأن كل واحد ليه قاعدة مختلفة:
+
+<div dir="rtl">
+
+| بتقارن بين | نقطة البداية |
+|---|---|
+| درجة ودرجة (Tier gap) | 20–40% |
+| سعرين جوه نفس الدرجة | 5–10% أو أكتر |
+| عدد الأسعار في الفئة الفرعية | 3 لـ 7 |
+
+</div>
+
+برضه دي قواعد عامة.
+ما لقيناش مصدر بيثبت رقم 5–10% بالظبط.
+
+### الحساب خطوة بخطوة
+
+```
+15.25 ÷ 14.95 - 1 = +2.0% ❌
+15.50 ÷ 15.25 - 1 = +1.6% ❌
+```
+
+التلاتة «نفس السعر» في عين العميل.
+الحل: توحّدهم على 14.95، أو تشيل واحد وتبعد التاني.
+
+```
+16.45 ÷ 14.95 - 1 = +10.0% ✅
+```
+
+كده بقى فيه فرق العميل يحس بيه، ولازم يبقى ليه سبب.
+
+### مثال تاني: الأرز
+
+> مثال افتراضي: أرز 5 كيلو، 3 براندات Mainstream.
+
+```
+41.95 ÷ 39.95 - 1 = +5.0%  borderline
+42.95 ÷ 41.95 - 1 = +2.4%  ❌
+```
+
+آخر اتنين بيتخانقوا على نفس العميل.
+بص على مبيعاتهم قبل ما تقرر تقلّل واحد أو تغيّر سعره.
+
+### ليه 3 لـ 7 أسعار؟
+
+الفكرة جاية من الـ Choice overload، يعني العميل يتوه من كتر الاختيارات.
+
+- دراسة المربى المشهورة (Iyengar & Lepper, 2000): ناس أكتر اشتروا لما كان فيه 6 أنواع، مقارنة بلما كان فيه 24.
+- بس تحليل جمع دراسات كتير (Scheibehenne وزملاؤه، 2010) لقى إن الأثر ده في المتوسط قريب من الصفر، وبيختلف جدًا من حالة لحالة.
+- وتحليل تاني (Chernev وزملاؤه، 2015) لقى إنه بيظهر أكتر لما الاختيار صعب، والمنتجات معقدة، والعميل مش عارف هو عايز إيه.
+
+الترجمة العملية: رقم 3–7 مش قانون.
+في الصيدلية، العميل غالبًا محتار ومحتاج مساعدة، فالأسعار القليلة الواضحة بتفرق أكتر.
+ابدأ بيه، واختبره على مبيعاتك.
+
+### ❌ الغلطة الشائعة
+
+تقبل أي سعر المورد يقترحه، فتلاقي عندك 10 أسعار لازقة في بعض.
+الـ Category manager بيحدد الأسعار الأول، وبعدين يحط المنتجات عليها.
+
+### 🎯 يوم الإتنين في المحل
+
+صوّر رف واحد، واكتب الأسعار من الأرخص للأغلى جوه كل درجة.
+أي سعرين الفرق بينهم أقل من 5% علّم عليهم، واسأل: محتاج الاتنين؟
+
+> 💡 «سعرين لازقين = منتج زيادة.»
+
+---
+
+<a id="size-curve"></a>
+
+## 4️⃣ الـ Size-price curve: العبوة الأكبر لازم تبقى أرخص في الوحدة
+
+### الإحساس الأول
+
+العميل اللي بياخد العبوة الكبيرة بيقول لنفسه «أنا بوفّر».
+لو اكتشف إنها أغلى في الـ ml، هيحس إنك ضحكت عليه.
+والثقة دي بتروح من المحل كله، مش من المنتج ده بس.
+
+### المصطلحات
+
+- الـ Price per base unit (سعر الوحدة): سعر الـ 100 ml أو الكيلو أو القرص.
+- الـ Size-price curve: لو رسمت سعر الوحدة قدام حجم العبوة لنفس المنتج، الخط لازم ينزل.
+- الـ Inverted ladder (سلّم مقلوب): سعر الوحدة بيطلع بدل ما ينزل.
+
+نقطة بداية: سعر الوحدة ينزل حوالي 10–25% مع كل حجم أكبر.
+برضه قاعدة عامة، مش قانون.
+
+```
+Price per 100 ml = price ÷ size × 100
+```
+
+### الحساب خطوة بخطوة
+
+> مثال افتراضي: Brand B شامبو، نفس المنتج بـ 3 أحجام.
+
+<div dir="rtl">
+
+| العبوة | السعر | سعر الـ 100 ml | التغيير |
 |---|---|---|---|
 | 200 ml | 11.50 | 5.75 | - |
-| 400 ml | 18.95 | 4.74 | -17.6% ✅ |
-| 700 ml | 34.95 | 4.99 | +5.4% ❌ inverted |
+| 400 ml | 18.95 | 4.74 | −17.6% ✅ |
+| 700 ml | 34.95 | 4.99 | +5.4% ❌ مقلوب |
 
-The 700 ml is dearer per 100 ml than the 400 ml. Shoppers who compare unit prices will buy two 400 ml packs, or leave. Fix: reprice 700 ml to ≤ 29.95 (4.28/100 ml, -9.7%) or ask the supplier for a cost that supports it.
+</div>
 
-### Ladders in other retail types (synthetic)
+```
+200 ml: 11.50 ÷ 200 × 100 = 5.75
+400 ml: 18.95 ÷ 400 × 100 = 4.7375
+700 ml: 34.95 ÷ 700 × 100 = 4.9929
+700 vs 400: 4.9929 ÷ 4.7375 - 1 = +5.4%
+```
 
-| Type | Entry | Mainstream | Premium | Note |
-|---|---|---|---|---|
-| Grocery: olive oil 1 L | 24.95 (PL Spanish) | 34.95 (brand) | 54.95 (extra virgin, PDO) | Ramadan: sharpen entry, keep premium for gifting |
-| Electronics: 55" TV | 1,699 | 2,499 | 4,299 | Spec gap must be visible on the price tag (refresh rate, panel type) |
-| Fashion: men's polo | 49 | 89 | 159 | Seasonal markdown plan pre-set per tier |
-| DIY: cordless drill | 149 | 349 | 799 | Bundle battery and charger to make the step-up clear |
-| Pharmacy: vitamin C 1000 mg 30s | 19.95 | 34.95 | 59.95 | Per-tablet price must fall with 60s and 90s packs |
+### يعني إيه على الرف؟
+
+عبوتين 400 ml بـ 37.90 بيدّوك 800 ml، يعني أكتر من الـ 700 ml.
+العميل اللي بيقارن هياخد عبوتين، أو هيمشي ومش هيثق في الرف تاني.
+
+الحل: نزّل الـ 700 ml لـ 29.95 أو أقل، أو اطلب من المورد تكلفة أقل تسمح بالسعر ده.
+
+```
+29.95 ÷ 700 × 100 = 4.2786
+vs 400 ml: 4.2786 ÷ 4.7375 - 1 = -9.7% ✅
+```
+
+### مثال تاني: مش مقلوب، بس الخصم ضعيف
+
+> مثال افتراضي: فيتامين C 1000 mg.
+
+```
+30 tabs at 19.95: 19.95 ÷ 30 = 0.6650
+60 tabs at 36.95: 36.95 ÷ 60 = 0.6158
+change: -7.4%
+```
+
+مش مقلوب، بس أقل من 10%.
+عشان يوصل لـ −10%، الـ 60 تبقى حوالي 35.90.
+هنا القرار تجاري (هل الـ Margin يستحمل؟)، مش غلطة حسابية.
+
+### ❌ الغلطة الشائعة
+
+تسعّر كل عبوة لوحدها من التكلفة والـ Margin المطلوب، من غير ما تقارن العبوات ببعض.
+
+### 🎯 يوم الإتنين في المحل
+
+خد أكتر 5 براندات بيعًا في الشامبو أو الفيتامينات.
+احسب سعر الوحدة لكل حجم، وعلّم على أي رقم بيطلع بدل ما ينزل.
+وبص: بطاقة الرف مكتوب عليها سعر الوحدة؟
+
+> 💡 «العبوة الأكبر = وحدة أرخص، وإلا العميل هيحس إنه اتغش.»
 
 ---
 
-## 3. Excel template: ladder checker
+<a id="quantity-vs-value"></a>
+
+## 5️⃣ الكمية ولا القيمة؟
+
+### السؤال
+
+في الصيدلية فيه كريم ترطيب 100 ml بأكتر من 100 ريال.
+وفيه كريم تاني 200 ml بـ 50 ريال.
+لو قارنت بالـ ml بس، الغالي شكله غلط.
+بس هو ممكن يكون منتج مختلف، بجودة أو فايدة مختلفة.
+
+### القاعدة: مقارنتين مختلفتين
+
+<div dir="rtl">
+
+| بتقارن إيه؟ | بإيه؟ | السؤال |
+|---|---|---|
+| نفس المنتج بأحجام مختلفة | سعر الوحدة | سعر الوحدة بينزل مع الحجم؟ |
+| منتجات مختلفة | سعر الوحدة + الفايدة | الفرق في السعر ليه سبب العميل شايفه؟ |
+| منتجات فيها مادة فعالة | سعر المادة الفعالة | بدفع كام في الـ 100 mg من المادة نفسها؟ |
+
+</div>
+
+الـ Size-price curve بتقارن نفس المنتج بس.
+عمرها ما كانت بتقارن براند ببراند.
+
+> 💡 «نفس المنتج قارن بالكمية، منتج مختلف قارن بالقيمة.»
+
+### مثال الكريمات
+
+> مثال افتراضي.
+
+```
+Premium:    105 ÷ 100 ml × 100 = 105 per 100 ml
+Mainstream:  50 ÷ 200 ml × 100 =  25 per 100 ml
+```
+
+الـ Premium أغلى بأكتر من 4 أضعاف في الـ 100 ml.
+ده مش غلط، لأنه درجة تانية.
+السؤال: العميل شايف السبب؟
+
+مثلًا: مكتوب على العلبة إنه مجرّب من أطباء الجلدية، أو فيه مكوّن معين، أو الصيدلي بيرشّحه لحالة معينة.
+لو السبب مش ظاهر، المنتج هيقعد على الرف.
+
+### مثال الأوميجا 3: اختار الوحدة الصح
+
+> مثال افتراضي. أرقام الـ mg مش لبراندات حقيقية.
+
+علبتين، كل واحدة 60 كبسولة:
+
+```
+Regular: 110 ÷ 60 = 1.83 per capsule
+Premium: 175 ÷ 60 = 2.92 per capsule
+Premium costs +59% more per capsule
+```
+
+بس «الكبسولة» مش الوحدة الحقيقية.
+الأدق إنك تحسب سعر الـ 100 mg من EPA+DHA، وهي المادة الفعالة في أوميجا 3.
+
+**الخطوة الأولى: اقرا الـ Label كويس**
+
+- الـ mg مكتوبة لكل كبسولة ولا لكل جرعة (Serving)؟ الجرعة ممكن تكون كبسولتين.
+- الرقم ده EPA+DHA، ولا «زيت سمك» (Fish oil) كله؟ زيت السمك 1000 mg مش معناه 1000 mg EPA+DHA.
+
+**الخطوة التانية: احسب**
+
+```
+Cost per 100 mg = price ÷ (total EPA+DHA mg in box ÷ 100)
+```
+
+لو العادي فيه 300 mg EPA+DHA في الكبسولة:
+
+```
+60 × 300 = 18,000 mg
+110 ÷ 180 = 0.61 per 100 mg
+```
+
+لو الـ Premium فيه 900 mg في الكبسولة:
+
+```
+60 × 900 = 54,000 mg
+175 ÷ 540 = 0.32 per 100 mg
+Premium is 47% cheaper per 100 mg
+```
+
+بس لو الـ 900 mg دي لكل جرعة من كبسولتين:
+
+```
+30 servings × 900 = 27,000 mg
+175 ÷ 270 = 0.65 per 100 mg
+Premium is 6% dearer per 100 mg
+```
+
+نفس العلبة، ونفس السعر، والترتيب اتقلب بسبب سطر واحد في الـ Label.
+
+### الرقم ده بيقول إيه، وإيه اللي ما بيقولوش
+
+سعر الـ 100 mg بيقارن **التكلفة بس**.
+ما بيقولش أنهي منتج جودته أحسن، ولا إنهم متساويين علاجيًا، ولا أنهي يناسب المريض ده.
+ده قرار الصيدلي أو الطبيب.
+
+### ❌ الغلطة الشائعة
+
+تحكم إن الـ Premium «غالي» من سعر العلبة أو الكبسولة، أو تحكم إنه «أرخص» من غير ما تتأكد الـ mg لكل كبسولة ولا لكل جرعة.
+
+### 🎯 يوم الإتنين في المحل
+
+خد الأوميجا 3 اللي على الرف.
+اكتب من كل Label: عدد الكبسولات، والـ EPA+DHA، ولكل كبسولة ولا لكل جرعة.
+احسب سعر الـ 100 mg ورتّب.
+هتلاقي الترتيب الحقيقي غير ترتيب سعر العلبة.
+
+---
+
+<a id="promo"></a>
+
+## 6️⃣ لما العرض يقلب السلّم
+
+### الإحساس الأول
+
+السلّم ممكن يكون سليم طول السنة، ويتقلب أسبوع واحد بسبب عرض (Promo) على عبوة واحدة.
+
+### الحساب خطوة بخطوة
+
+> مثال افتراضي: حفاضات مقاس 4، نفس البراند.
+
+```
+Regular week
+40 pack: 59.95  ÷ 40 = 1.50 per diaper
+80 pack: 109.95 ÷ 80 = 1.37 per diaper ✅ -8.3%
+
+Promo week (40 pack at 44.95)
+40 pack: 44.95  ÷ 40 = 1.12 per diaper
+80 pack: 1.37 ÷ 1.12 - 1 = +22% ❌ inverted
+```
+
+### الفرق بالرسمة (سعر الحفاضة بالريال)
+
+```
+REGULAR WEEK
+40 pack ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇ 1.50
+80 pack ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  1.37 ✅
+
+PROMO WEEK
+40 pack ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇      1.12
+80 pack ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇  1.37 ❌ +22%
+
+FIX: 80 pack also on promo at 84.95
+40 pack ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇      1.12
+80 pack ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇       1.06 ✅
+```
+
+### يعني إيه على الرف؟
+
+عبوتين 40 في العرض بـ 89.90 بيدّوك 80 حفاضة.
+يعني أرخص من عبوة الـ 80 بـ 20.05 ريال.
+العميل اللي بيقارن هياخد الصغيرة، والعبوة الكبيرة هتقف.
+
+الاسم بالإنجليزي: «Inverted size-price curve» أو «Inverted price ladder».
+وفي الأبحاث اسمه Quantity surcharge، يعني العبوة الكبيرة أغلى في الوحدة.
+
+بحث (Clerides & Courty, 2017) درس الحالة دي بالظبط: عرض على العبوة الصغيرة بيخلي الكبيرة أغلى في الوحدة.
+ولقى في بيانات مبيعات حقيقية إن مبيعات العبوة الكبيرة بتقل شوية بس، لأن عملاء كتير مش بياخدوا بالهم.
+يعني الغلطة دي ممكن تفضل شغالة من غير ما حد يلاحظها، والعملاء اللي ما خدوش بالهم بيدفعوا أكتر.
+
+### إزاي تتفاداه وانت بتخطط العرض
+
+1. **قبل ما العرض يتعتمد:** احسب سعر الوحدة لكل الأحجام بالأسعار الجديدة.
+2. **اعمل العرض على الكبيرة كمان:** الـ 80 بـ 84.95 تبقى 1.06 للحفاضة، يعني لسه أرخص من الـ 1.12.
+3. **أو اعمل العرض على الكبيرة بدل الصغيرة:** كده بتشجّع الـ Trade up، والسلّم ما يتقلبش أصلًا.
+
+### إمتى ممكن تقلب السلّم بقصد؟
+
+فيه حالات ممكن تقبل فيها السلّم المقلوب مؤقتًا:
+
+- عندك مخزون زيادة (Overstock) من العبوة الصغيرة.
+- العبوة الصغيرة هتتشال من التشكيلة، وعايز تخلّص منها.
+- المورد بيدعم العرض على الصغيرة بس، وحسبت إن الفئة كلها كسبانة.
+
+بس الشرط إنه يبقى قرار واعي:
+مكتوب، وليه سبب، وليه تاريخ نهاية، ومحسوب أثره على مبيعات العبوة الكبيرة.
+مش حاجة حصلت بالغلط.
+
+### نفس الفحص على الشامبو
+
+لو الـ 700 ml بقت بـ 29.95، وجالك عرض «2 × 400 ml بـ 35»:
+
+```
+2 for 35: 35 ÷ 800 × 100 = 4.38 per 100 ml
+700 ml:   29.95 ÷ 700 × 100 = 4.28 ✅ still cheaper
+
+2 for 32: 32 ÷ 800 × 100 = 4.00 ❌ beats 700 ml
+```
+
+### ❌ الغلطة الشائعة
+
+خطة العروض بتتعمل منتج منتج، من غير ما حد يبص على باقي أحجام نفس المنتج.
+
+### 🎯 يوم الإتنين في المحل
+
+هات قايمة عروض الأسبوع الجاي.
+لكل منتج عليه عرض، اكتب سعر الوحدة بتاعه، وسعر الوحدة لباقي أحجامه بسعرها العادي.
+أي حجم أكبر طلع أغلى في الوحدة: يا تصلّحه، يا تكتب ليه قبلته.
+
+---
+
+<a id="before-delist"></a>
+
+## 7️⃣ قبل ما تشيل منتج: بص على الداتا دي
+
+الحساب بيقولك فين المشكلة.
+بس ما بيقولكش أنهي منتج تشيله.
+
+لو سعرين لازقين في بعض، ما تشيلش واحد عشان سعره في النص وخلاص.
+بص على الأربعة دول الأول:
+
+1. **المبيعات بالفلوس والكمية (Sales & units) لكل SKU:** مين الأضعف فعلًا؟ الـ SKU هو كود المنتج بحجمه ونوعه.
+2. **الـ Margin:** ممكن الأضعف في المبيعات يكون الأعلى في الربح.
+3. **الـ Incrementality:** المنتج بيجيب عملاء جداد، ولا بيسحب من البراند اللي جنبه؟ لو شلته، عملاؤه هيروحوا للي جنبه، ولا هيمشوا من المحل؟
+4. **شروط المورد (Supplier terms):** فيه اتفاقيات أو دعم ممكن تخسره؟
+
+### ❌ الغلطة الشائعة
+
+تحل المشكلة على الورق بس: تشيل المنتج اللي سعره في النص، وهو اللي عملاؤه مش هيلاقوا بديل.
+
+### 🎯 يوم الإتنين في المحل
+
+لكل علامة «قريبين أوي» من الأجزاء اللي فاتت، اعمل جدول صغير: المبيعات، والـ Margin، وآخر مرة المنتج ده خلص من الرف إيه اللي حصل لمبيعات اللي جنبه.
+
+---
+
+<a id="practice"></a>
+
+## 8️⃣ الخلاصة وأسئلة تختبر بيها نفسك
+
+### الخلاصة في 5 سطور
+
+1. الـ Price architecture: كل عميل يلاقي سعر يدخل منه، وسبب يطلع درجة.
+2. الـ Tiers: Entry و Mainstream و Premium. الـ Gap بينهم 20–40% نقطة بداية، مش قانون.
+3. الـ Price points جوه الدرجة: فرق 5–10% أو أكتر، وإلا عندك منتج زيادة.
+4. نفس المنتج: سعر الوحدة لازم ينزل مع الحجم. منتجات مختلفة: قارن بالقيمة والفايدة كمان.
+5. العرض ممكن يقلب السلّم. احسب سعر الوحدة لكل الأحجام قبل ما يتعتمد.
+
+### جمل تفتكر بيها الفكرة
+
+- «سعرين لازقين = منتج زيادة.»
+- «العبوة الأكبر = وحدة أرخص.»
+- «سعر الوحدة طلع = مقلوب.»
+- «نفس المنتج قارن بالكمية، منتج مختلف قارن بالقيمة.»
+- «قبل ما تشيل: أبص على أنهي داتا؟»
+
+### الأسئلة
+
+من السهل للصعب.
+جاوب الأول، وبعدين بص على الإجابات تحت.
+
+1. إيه الدرجات (Tiers) التلاتة الأساسية؟ ومين غالبًا في الـ Entry؟ وده دايمًا كده؟
+2. واقي شمس 50 ml: العلامة الخاصة بـ 14.95، وأرخص براند Mainstream بـ 24.95. احسب الـ Gap. قريبين أوي، ولا كويس، ولا فجوة؟ وهتعمل إيه؟
+3. فيتامين D من نفس البراند: 30 كبسولة بـ 29.95، و 90 كبسولة بـ 94.95. احسب سعر الكبسولة في الاتنين. السلّم سليم ولا مقلوب؟ ولو عايز الـ 90 تبقى أرخص 10% في الكبسولة، تسعّرها بكام تقريبًا؟
+4. معجون أسنان 100 ml في الـ Mainstream، 4 براندات بـ 12.95 و 13.45 و 13.95 و 17.95. احسب الفرق بين كل سعر واللي بعده. فين المشكلة؟ دول 4 Tiers ولا إيه؟ وهتبص على أنهي داتا قبل ما تقرر؟
+5. حفاضات مقاس 4 من نفس البراند: 40 حفاضة بـ 59.95، و 80 بـ 109.95. الأسبوع ده فيه عرض على الـ 40 بس، بقت بـ 44.95. احسب سعر الحفاضة قبل وأثناء العرض. إيه اللي حصل للسلّم؟ وإزاي تتفاداه؟ وإمتى ممكن تقبله؟
+
+<details>
+<summary><b>الإجابات (اضغط هنا)</b></summary>
+
+**1.** Entry (الأرخص)، و Mainstream (البراندات المعروفة)، و Premium (المتخصص أو المستورد).
+الـ Entry غالبًا علامة خاصة، بس مش دايمًا: ممكن يبقى براند رخيص.
+وفيه سلاسل بتعمل علامة خاصة أعلى (PL+) وتحطها فوق الـ Entry.
+
+**2.** فجوة، لأنها أكبر من 60%.
+
+```
+24.95 ÷ 14.95 - 1 = +66.9% ❌
+```
+
+حل ممكن: علامة خاصة أعلى (PL+) بـ 19.95.
+
+```
+19.95 ÷ 14.95 - 1 = +33.4% ✅
+24.95 ÷ 19.95 - 1 = +25.1% ✅
+```
+
+قبل ما تضيف منتج: فيه براند تاني ممكن يقعد في الفجوة؟ وفيه عملاء فعلًا بيسيبوا الرف عشانها؟
+
+**3.** مقلوب: العبوة الكبيرة أغلى في الكبسولة.
+
+```
+30: 29.95 ÷ 30 = 0.998 SAR
+90: 94.95 ÷ 90 = 1.055 SAR
+1.055 ÷ 0.998 - 1 = +5.7% ❌
+3 × 30 caps = 89.85 vs 94.95 → saves 5.10
+```
+
+لو عايزها أرخص 10% في الكبسولة:
+
+```
+0.9983 × 0.90 × 90 = 80.87
+```
+
+على الرف غالبًا هتكتب 79.95، يعني خصم حوالي 11% في الكبسولة.
+قبل ما تنزّل السعر: الـ Margin لسه مقبول؟ ولا تطلب من المورد تكلفة أحسن؟
+
+**4.** دول 4 Price points جوه درجة واحدة (Mainstream)، مش 4 Tiers.
+
+```
+13.45 ÷ 12.95 - 1 = +3.9%  ❌
+13.95 ÷ 13.45 - 1 = +3.7%  ❌
+17.95 ÷ 13.95 - 1 = +28.7% ✅
+```
+
+المشكلة في أول تلاتة: لازقين في بعض.
+لو شلت اللي في النص، الفرق بين 12.95 و 13.95 لسه 7.7% بس.
+لو عايز أكتر من 10%، ممكن التاني يبقى 14.45:
+
+```
+14.45 ÷ 12.95 - 1 = +11.6% ✅
+17.95 ÷ 14.45 - 1 = +24.2% ✅
+```
+
+بس قبل ما تشيل أي حاجة، بص على [الداتا دي](#before-delist): المبيعات، والـ Margin، والـ Incrementality، وشروط المورد.
+الحساب بيقولك فين المشكلة، والداتا بتقولك تشيل مين.
+
+**5.** العرض قلب السلّم.
+
+```
+Before: 40 → 1.50, 80 → 1.37 ✅
+During: 40 → 1.12, 80 → 1.37
+80 vs 40: +22% ❌
+```
+
+تتفاداه بإنك: تحسب سعر الوحدة لكل الأحجام قبل ما العرض يتعتمد، أو تعمل عرض على الـ 80 كمان (84.95 = 1.06)، أو تعمل العرض على الـ 80 بدل الـ 40.
+
+ممكن تقبله مؤقتًا لو عندك مخزون زيادة من الـ 40، أو الـ 40 هتتشال من التشكيلة.
+بس يبقى قرار مكتوب، وليه تاريخ نهاية، مش غلطة.
+
+</details>
+
+---
+
+<a id="extras"></a>
+
+## 9️⃣ إضافات للي عايز يتعمق
+
+### سلالم في أنواع محلات تانية (افتراضية)
+
+لاحظ إن الـ Gaps هنا أكبر من 20–40% في أغلب الحالات.
+ده طبيعي لما الفرق في المواصفات أو الفايدة يكون واضح، أو لما المنتج بيتشرى نادرًا.
+
+<div dir="rtl">
+
+| النوع | Entry | Mainstream | Premium | الـ Gaps | ملاحظة |
+|---|---|---|---|---|---|
+| زيت زيتون 1 لتر | 24.95 | 34.95 | 54.95 | +40% / +57% | في رمضان: حسّن الـ Entry، وسيب الـ Premium للهدايا |
+| شاشة 55 بوصة | 1,699 | 2,499 | 4,299 | +47% / +72% | فرق المواصفات لازم يبان على بطاقة السعر |
+| تيشيرت بولو رجالي | 49 | 89 | 159 | +82% / +79% | خطة تخفيضات الموسم محددة لكل درجة من الأول |
+| شنيور بالبطارية | 149 | 349 | 799 | +134% / +129% | ضيف البطارية والشاحن عشان الفرق يبان |
+| فيتامين C 1000 mg، 30 قرص | 19.95 | 34.95 | 59.95 | +75% / +72% | سعر القرص لازم ينزل مع عبوات 60 و 90 |
+
+</div>
+
+### قالب Excel: فحص السلّم
 
 | | A | B | C | D | E | F | G | H |
 |---|---|---|---|---|---|---|---|---|
@@ -70,23 +731,29 @@ The 700 ml is dearer per 100 ml than the 400 ml. Shoppers who compare unit price
 | 2 | PL 400 | 1 | 400 | 100 | 9.95 | `=E2/C2*D2` | | |
 | 3 | Brand A 400 | 2 | 400 | 100 | 16.95 | `=E3/C3*D3` | `=F3/F2-1` | `=IF(G3<0.15,"TOO CLOSE",IF(G3>0.6,"HOLE","OK"))` |
 
-Size-curve flag (rows sorted by brand, then pack size ascending):
+فحص الـ Size curve (رتّب الصفوف بالبراند، وبعدين بالحجم من الصغير للكبير، وخلّي عمود A = البراند):
 
 ```
 =IF(AND(A3=A2, F3>=F2), "INVERTED", "OK")
 ```
 
-Use column A = brand for this check. Count problems for the dashboard:
+عدد المشاكل للـ Dashboard:
 
 ```
 =COUNTIF(H:H,"INVERTED")+COUNTIF(H:H,"TOO CLOSE")+COUNTIF(H:H,"HOLE")
 ```
 
-Conditional formatting: red fill when H ≠ "OK".
+سعر الـ 100 mg من المادة الفعالة (العمود B = السعر، C = عدد الكبسولات، D = الـ mg لكل كبسولة):
 
----
+```
+=B2/(C2*D2/100)
+```
 
-## 4. Python: ladder and size-curve audit
+لو الـ Label بيقول الـ mg لكل جرعة، اقسم الـ mg على عدد الكبسولات في الجرعة الأول.
+
+Conditional formatting: لوّن الخلية أحمر لما H ≠ "OK".
+
+### Python: فحص السلّم والـ Size curve
 
 ```python
 import pandas as pd
@@ -121,7 +788,24 @@ print(detail[detail["size_flag"] == "INVERTED"][["brand", "pack_size", "price_pe
 print(tiers)
 ```
 
-### SQL: price per base unit by sub-category (generic schema)
+نفس الفحص بأسعار العرض (مثال الحفاضات):
+
+```python
+packs = pd.DataFrame({
+    "brand":     ["X", "X"],
+    "pack_size": [40, 80],
+    "regular":   [59.95, 109.95],
+    "promo":     [44.95, None],   # None = no promo on this size
+})
+packs["promo"] = packs["promo"].fillna(packs["regular"])
+for col in ["regular", "promo"]:
+    unit = packs[col] / packs["pack_size"]
+    step = unit.groupby(packs["brand"]).pct_change()
+    packs[col + "_flag"] = step.apply(lambda x: "INVERTED" if x >= 0 else "OK")
+print(packs)   # promo_flag on the 80 pack -> INVERTED
+```
+
+### SQL: سعر الوحدة لكل فئة فرعية
 
 ```sql
 -- products(sku, brand, sub_category, pack_size, pack_unit), prices(sku, price_date, shelf_price)
@@ -142,45 +826,76 @@ FROM cur c
 ORDER BY sub_category, brand, pack_size;
 ```
 
----
+### تمرين على داتا مفتوحة: Dunnhumby
 
-## 5. Open-data case study: Dunnhumby size-price curves
+1. من `product.csv` خد `COMMODITY_DESC = 'FLUID MILK PRODUCTS'`، أو أي فئة فيها أحجام في `CURR_SIZE_OF_PRODUCT`.
+2. استخرج الرقم والوحدة من نصوص زي `1 GA` و `64 OZ` و `.5 GAL`، وحوّلهم لوحدة واحدة (fl oz).
+3. احسب متوسط سعر الرف لكل منتج بالـ SQL اللي في [`01-price-elasticity.md`](01-price-elasticity.md).
+4. احسب السعر لكل fl oz حسب `BRAND` (National / Private) والحجم. ارسم الحجم (x) قدام السعر لكل oz (y)، خط لكل نوع براند.
+5. التقرير: فين الـ Curve مقلوب؟ ومتوسط الفرق بين العلامة الخاصة والبراندات لنفس الحجم كام؟
 
-1. From `product.csv` take `COMMODITY_DESC = 'FLUID MILK PRODUCTS'` (or any category with sizes in `CURR_SIZE_OF_PRODUCT`).
-2. Parse size: extract the number and unit from strings like `1 GA`, `64 OZ`, `.5 GAL`. Convert to one base (fl oz).
-3. Compute average shelf price per product from the elasticity SQL in [`01-price-elasticity.md`](01-price-elasticity.md).
-4. Price per fl oz by `BRAND` (National / Private) and size. Plot size (x) vs price per oz (y), one line per brand type.
-5. Report: where is the curve inverted, and what is the average gap PL vs national at the same size?
-
----
-
-## 6. Common mistakes
-
-- Setting each SKU price alone, from cost + target margin. The ladder ends up random.
-- Ignoring the per-unit price on multipacks and promotions. A "2 for 35" on 400 ml can make the 700 ml look like a bad deal.
-- Copying a competitor's ladder without checking your own assortment depth.
-- Too many price points in a small bay. Pharmacies with 1 m of shampoo do not need 12 price points.
-- Premium tier with no visible benefit on pack or shelf. It will not sell; it only makes mainstream look cheap.
-
-## 7. Claude-ready prompt
+### الـ Prompt الجاهز لـ Claude
 
 ```
 Role: category pricing manager.
-Input: product list with [sku, brand, tier (entry/main/premium), pack_size,
-pack_unit, shelf_price incl. 15% VAT, unit_cost ex VAT, last 13w units].
+Input: product list with [sku, brand, tier
+(entry/main/premium), pack_size, pack_unit,
+shelf_price incl. 15% VAT, promo_price if any,
+unit_cost ex VAT, last 13w units].
+Optional for health products: active
+ingredient mg and whether it is per capsule
+or per serving.
 Tasks:
-1. Compute price per base unit (per 100 ml / 100 g / unit).
-2. Flag inverted size curves within each brand.
-3. Compute tier gaps at the most common pack size; flag < 15% or > 60%.
-4. Count price points per sub-category; flag > 7.
-5. For each flag propose a fix (new price, delist, add PL+ tier) and its
-   margin effect using last 13w units (assume units unchanged).
-Output: issues table, then a proposed ladder table, then 3 bullets on
-risks. No invented numbers.
+1. Compute price per base unit (per 100 ml /
+   100 g / unit), at regular and promo price.
+2. Flag inverted size curves within each
+   brand, at regular and at promo prices.
+3. Compute tier gaps at the most common pack
+   size; flag < 15% or > 60% as items to
+   review, not as errors.
+4. Count price points per sub-category and
+   flag steps < 5% within a tier.
+5. If active mg is given, compute cost per
+   100 mg active. Say it compares cost only,
+   not quality or suitability.
+6. For each flag propose a fix (new price,
+   reduce range, add PL+, change promo) and
+   its margin effect using last 13w units
+   (assume units unchanged). List the data
+   to check before any delist: units,
+   margin, incrementality, supplier terms.
+Output: issues table, then a proposed ladder
+table, then 3 bullets on risks. State every
+assumption. No invented numbers.
 ```
 
-## 8. Practice questions
+### غلطات تانية بتتكرر
 
-1. 1 kg sugar 6.50 SAR, 2 kg 13.50 SAR. Problem? → Per kg 6.50 vs 6.75: inverted. Price 2 kg at ≤ 11.95 (5.98/kg, -8%).
-2. Entry tier 12 SAR, mainstream 13 SAR. What happens? → 8% gap, too close; shoppers see no reason for the entry item or doubt its quality. Widen to ~15-16 SAR or drop one.
-3. Electronics: three 55" TVs at 2,299, 2,349 and 2,399. Advice? → 2% steps add nothing. Keep two with a clear spec gap and ~20% price gap.
+- تنسخ سلّم المنافس من غير ما تبص على عمق التشكيلة عندك.
+- أسعار كتير في مساحة صغيرة. صيدلية فيها متر شامبو مش محتاجة 12 سعر.
+- درجة Premium من غير فايدة ظاهرة على العلبة أو الرف. مش هتتباع، وكل اللي هتعمله إنها هتخلي الـ Mainstream شكله رخيص.
+
+### تمارين زيادة
+
+1. سكر 1 كيلو بـ 6.50، و 2 كيلو بـ 13.50. فيه مشكلة؟
+2. Entry بـ 12 ريال و Mainstream بـ 13 ريال. إيه اللي هيحصل؟
+3. 3 شاشات 55 بوصة بـ 2,299 و 2,349 و 2,399. نصيحتك إيه؟
+
+<details>
+<summary><b>الإجابات (اضغط هنا)</b></summary>
+
+**1.** مقلوب: الكيلو 6.50 في الصغيرة و 6.75 في الكبيرة. سعّر الـ 2 كيلو بـ 11.95 أو أقل (5.98 للكيلو، −8%).
+
+**2.** الفرق 8.3% بس، قريبين أوي. العميل مش شايف سبب يشتري الـ Entry، أو بيشك في جودته. وسّع الفرق لـ 15–16 ريال، أو شيل واحد.
+
+**3.** فرق حوالي 2% بين كل واحدة والتانية، يعني مش بيضيف حاجة. خلّي اتنين بس، بفرق مواصفات واضح وفرق سعر حوالي 20%.
+
+</details>
+
+### المصادر
+
+- Iyengar & Lepper (2000), "When choice is demotivating: Can one desire too much of a good thing?", Journal of Personality and Social Psychology 79(6): https://doi.org/10.1037/0022-3514.79.6.995
+- Scheibehenne, Greifeneder & Todd (2010), "Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload", Journal of Consumer Research 37(3): https://doi.org/10.1086/651235
+- Chernev, Böckenholt & Goodman (2015), "Choice overload: A conceptual review and meta-analysis", Journal of Consumer Psychology 25(2): https://doi.org/10.1016/j.jcps.2014.08.002
+- Clerides & Courty (2017), "Sales, Quantity Surcharge, and Consumer Inattention", Review of Economics and Statistics 99(2): https://doi.org/10.1162/REST_a_00562
+
